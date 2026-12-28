@@ -20,6 +20,7 @@ export function GlobePanel({ copy, fallback }: { copy: GlobeCopy; fallback: Reac
     let disposed = false;
     let started = false;
     let visible = false;
+    const syncVisibility = () => controller.current?.setVisible(visible && !document.hidden);
 
     async function load(element: HTMLCanvasElement) {
       try {
@@ -35,28 +36,32 @@ export function GlobePanel({ copy, fallback }: { copy: GlobeCopy; fallback: Reac
 
         controller.current = globe;
         globe.setDolly(Number(target?.dataset.dolly ?? 0));
-        globe.setVisible(visible);
+        syncVisibility();
         setReady(true);
       } catch {
         if (!disposed) setReady(false);
       }
     }
 
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      controller.current?.setVisible(visible);
-      if (visible && !started) {
+    const onVisibility = () => {
+      syncVisibility();
+      if (visible && !document.hidden && !started) {
         started = true;
         void load(surface);
       }
-    }, { rootMargin: '160px' });
-
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.intersectionRatio >= 0.01;
+      onVisibility();
+    }, { threshold: 0.01 });
     observer.observe(target);
+    document.addEventListener('visibilitychange', onVisibility);
     const onDolly = () => controller.current?.setDolly(Number(target.dataset.dolly ?? 0));
     target.addEventListener('globe-dolly', onDolly);
     return () => {
       disposed = true;
       observer.disconnect();
+      document.removeEventListener('visibilitychange', onVisibility);
       target.removeEventListener('globe-dolly', onDolly);
       controller.current?.dispose();
       controller.current = null;

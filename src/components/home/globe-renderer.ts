@@ -178,6 +178,7 @@ export async function createGlobe(canvas: HTMLCanvasElement, onLost: () => void)
   if (textures[0].status !== 'fulfilled' || textures[1].status !== 'fulfilled' || textures[2].status !== 'fulfilled' || context.isContextLost()) {
     textures.forEach((texture) => { if (texture.status === 'fulfilled') texture.value.dispose(); });
     renderer.dispose();
+    if (!context.isContextLost()) renderer.forceContextLoss();
     throw new Error('Globe textures are unavailable');
   }
   const day = textures[0].value;
@@ -225,10 +226,21 @@ export async function createGlobe(canvas: HTMLCanvasElement, onLost: () => void)
   scene.add(routes.group);
 
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const deviceMemory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory;
+  const constrained = (deviceMemory !== undefined && deviceMemory <= 4) || navigator.hardwareConcurrency <= 4;
   const target = { ...origin, distance: defaultDistance, dolly: 0 };
   const view = { ...target };
   let frame = 0;
   let lastPaint = 0;
+  let lastFrame = 0;
+  let nextPaint = 0;
+  let frameInterval = 1000 / 60;
+  let slowFor = 0;
+  let stableFor = 0;
+  let quality = constrained ? 1 : 0;
+  let bufferWidth = 0;
+  let bufferHeight = 0;
+  let bufferRatio = 0;
   let cloudTime = 0;
   let routeTime = 0;
   let visible = false;
@@ -242,10 +254,28 @@ export async function createGlobe(canvas: HTMLCanvasElement, onLost: () => void)
   function render(now: number) {
     frame = 0;
     const reduced = motion.matches;
-    if (!reduced && lastPaint && now - lastPaint < 33) { requestRender(); return; }
+    if (!reduced && lastFrame) {
+      const interval = Math.min(now - lastFrame, 100);
+      frameInterval += (interval - frameInterval) * 0.08;
+      slowFor = frameInterval > 22 ? slowFor + interval : 0;
+      stableFor = frameInterval < 18.5 ? stableFor + interval : 0;
+      if (slowFor > 1300 && quality < 2) {
+        quality += 1;
+        slowFor = 0;
+        resize();
+      } else if (stableFor > 8000 && quality > Number(constrained)) {
+        quality -= 1;
+        stableFor = 0;
+        resize();
+      }
+    }
+    lastFrame = now;
+    if (!reduced && now + 1 < nextPaint) { requestRender(); return; }
+    const cadence = quality === 2 || constrained ? 1000 / 30 : 1000 / 60;
+    nextPaint = Math.max(nextPaint + cadence, now + cadence - 2);
     const elapsed = lastPaint ? Math.min(now - lastPaint, 85) : 0;
     lastPaint = now;
-    const factor = reduced ? 1 : 0.3;
+    const factor = reduced ? 1 : 1 - Math.pow(0.7, (elapsed || cadence) / (1000 / 30));
     view.lat += (target.lat - view.lat) * factor;
     view.lon += (target.lon - view.lon) * factor;
     view.distance += (target.distance - view.distance) * factor;
@@ -262,11 +292,18 @@ export async function createGlobe(canvas: HTMLCanvasElement, onLost: () => void)
   function resize() {
     const { clientWidth: width, clientHeight: height } = canvas;
     if (!width || !height) return;
-    camera.aspect = width / height;
-    camera.fov = camera.aspect < 1 ? 40 / camera.aspect : 36;
-    camera.updateProjectionMatrix();
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5, Math.sqrt(1_150_000 / (width * height))));
-    renderer.setSize(width, height, false);
+    const pixelBudget = [1_150_000, 800_000, 520_000][quality];
+    const ratio = Math.min(window.devicePixelRatio || 1, 1.5, Math.sqrt(pixelBudget / (width * height)));
+    if (width === bufferWidth && height === bufferHeight && ratio === bufferRatio) return;
+    if (width !== bufferWidth || height !== bufferHeight) {
+      camera.aspect = width / height;
+      camera.fov = camera.aspect < 1 ? 40 / camera.aspect : 36;
+      camera.updateProjectionMatrix();
+    }
+    bufferWidth = width;
+    bufferHeight = height;
+    bufferRatio = ratio;
+    renderer.setDrawingBufferSize(width, height, ratio);
     requestRender();
   }
 
@@ -332,6 +369,10 @@ export async function createGlobe(canvas: HTMLCanvasElement, onLost: () => void)
         cancelAnimationFrame(frame);
         frame = 0;
         lastPaint = 0;
+        lastFrame = 0;
+        nextPaint = 0;
+        slowFor = 0;
+        stableFor = 0;
       }
     },
     setRoutes(value) {
@@ -368,6 +409,7 @@ export async function createGlobe(canvas: HTMLCanvasElement, onLost: () => void)
       night.dispose();
       cloudMap.dispose();
       renderer.dispose();
+      if (!context.isContextLost()) renderer.forceContextLoss();
     },
   };
 }

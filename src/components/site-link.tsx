@@ -10,5 +10,5 @@ export function SiteLink({ href, ...props }: SiteLinkProps) {
     return <a {...props} href={href} target="_blank" rel="noopener noreferrer" />;
   }
 
-  return <Link {...props} href={href} />;
+  return <Link {...props} href={href} prefetch={false} />;
 }

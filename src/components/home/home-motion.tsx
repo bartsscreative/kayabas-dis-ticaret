@@ -28,7 +28,9 @@ export function HomeMotion() {
       if (current !== revision) return;
 
       gsap.registerPlugin(ScrollTrigger);
-      const lenis = new Lenis({ anchors: true, autoRaf: true, lerp: 0.115, smoothWheel: true });
+      const lenis = new Lenis({ anchors: true, lerp: 0.115, smoothWheel: true });
+      const tick = (time: number) => lenis.raf(time * 1000);
+      gsap.ticker.add(tick, false, true);
       lenis.on('scroll', ScrollTrigger.update);
 
       const layout = gsap.matchMedia(root);
@@ -209,6 +211,7 @@ export function HomeMotion() {
       const refresh = () => { if (current === revision) ScrollTrigger.refresh(); };
       void document.fonts.ready.then(refresh);
       cleanup = () => {
+        gsap.ticker.remove(tick);
         layout.revert();
         lenis.destroy();
       };

@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { notFound } from 'next/navigation';
 import { isLocale, locales } from '@/i18n/locales';
+import { SiteFonts } from '../site-fonts';
 import '../globals.css';
 
 export const dynamicParams = false;
@@ -18,6 +19,7 @@ export default async function LocaleLayout({ children, params }: {
 
   return (
     <html lang={locale}>
+      <head><SiteFonts locale={locale} /></head>
       <body>{children}</body>
     </html>
   );

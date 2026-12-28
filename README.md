@@ -25,7 +25,7 @@ pnpm start --hostname 127.0.0.1 --port 3105
 
 | Yol | Sorumluluk |
 | --- | --- |
-| `src/app/[locale]/[[...slug]]/` | Next.js App Router sayfa giriş noktası ve statik adres üretimi |
+| `src/app/[locale]/page.tsx` ve `src/app/[locale]/[slug]/page.tsx` | Ana sayfa ve iç sayfalar için ayrı Next.js giriş noktaları ve statik adres üretimi |
 | `src/app/[locale]/layout.tsx` | Dile göre belge yerleşimi ve HTML `lang` değeri |
 | `src/app/robots.ts`, `src/app/sitemap.ts` | Tarama kuralları ve çok dilli site haritası |
 | `src/i18n/` | Dil ayarları, yerelleştirilmiş adresler ve tip kontrollü metinler |
