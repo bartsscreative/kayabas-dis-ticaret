@@ -1,5 +1,12 @@
 # Sürüm geçmişi
 
+## 1.4.0 — Complete Inner Page Experience
+
+- Mevcut 20 TR/EN iç sayfa için özgün kompozisyonlar, ortak gezinme, altbilgi ve azaltılmış hareket desteği.
+- Küresel ticaret için yeniden kullanılan Three.js dünya küresi ve lojistik için dört tam ekran sahne.
+- Onaylı veriye hazır ürün katalog ve medya arayüzleri, harita yapılandırması ve yerel iletişim ile iş ortaklığı taslakları.
+- Dört adımlı, doğrulamalı teklif taslağı ve dil değişiminde sekme içi veri saklama.
+
 ## 1.3.0 — Creative Refinement & Premium Experience
 
 - Gemi ile dünya sahnesi arasında örtüşen geçiş, fareye duyarlı kamera katmanı ve kaydırmaya bağlı ışık.

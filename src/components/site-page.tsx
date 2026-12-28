@@ -1,20 +1,17 @@
 import type { Locale } from '@/i18n/locales';
-import { messages } from '@/i18n/messages';
 import type { PageId } from '@/i18n/routes';
 import { HomePage } from './home/home-page';
+import { InteriorPage } from './interior/interior-page';
 import { SiteFooter, SiteHeader } from './site-shell';
 
-export function SitePage({ locale, page }: { locale: Locale; page: PageId }) {
-  const copy = messages[locale];
+const overlayHeader = new Set<PageId>(['home', 'company', 'trade', 'network', 'logistics', 'partnership', 'contact']);
 
+export function SitePage({ locale, page }: { locale: Locale; page: PageId }) {
   return (
     <>
-      <SiteHeader locale={locale} page={page} />
+      <SiteHeader locale={locale} page={page} overlay={overlayHeader.has(page)} />
       {page === 'home' ? <HomePage locale={locale} /> : (
-        <main id="content" tabIndex={-1} className="shell interior-page">
-          <h1>{copy.pages[page]}</h1>
-          <p>{copy.placeholder}</p>
-        </main>
+        <InteriorPage key={locale + page} locale={locale} page={page} />
       )}
       <SiteFooter locale={locale} />
     </>

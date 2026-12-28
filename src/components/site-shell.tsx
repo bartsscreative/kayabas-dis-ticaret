@@ -21,7 +21,7 @@ function Wordmark({ locale }: { locale: Locale }) {
   );
 }
 
-export function SiteHeader({ locale, page }: { locale: Locale; page: PageId }) {
+export function SiteHeader({ locale, page, overlay = page === 'home' }: { locale: Locale; page: PageId; overlay?: boolean }) {
   const copy = messages[locale];
   const links = (ids: readonly PageId[]) => ids.map((id) => (
     <li key={id}>
@@ -40,14 +40,14 @@ export function SiteHeader({ locale, page }: { locale: Locale; page: PageId }) {
   const menuLabel = locale === 'tr' ? 'Menü' : 'Menu';
 
   return (
-    <header className={page === 'home' ? 'site-header site-header--overlay' : 'site-header'} id="site-top">
+    <header className={overlay ? 'site-header site-header--overlay' : 'site-header'} id="site-top">
       <a className="skip-link" href="#content">{copy.skipToContent}</a>
       <div className="shell header-inner">
         <Wordmark locale={locale} />
         <nav className="primary-nav" aria-label={copy.navigation}><ul>{links(primaryPages)}</ul></nav>
         <div className="header-actions">
           {languages()}
-          <SiteLink className="outline-link header-quote" href={pagePath(locale, 'quote')}>
+          <SiteLink className="outline-link header-quote" href={pagePath(locale, 'quote')} aria-current={page === 'quote' ? 'page' : undefined}>
             {copy.pages.quote}<Icon name="arrow" />
           </SiteLink>
           <SiteMenu label={menuLabel} closeLabel={locale === 'tr' ? 'Kapat' : 'Close'}>

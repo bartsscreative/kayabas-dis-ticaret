@@ -1,6 +1,6 @@
 # Kayabaş Makina Dış Ticaret
 
-Bağımsız kurumsal B2B web sitesi projesi. V1.3, iki dilde yedi sahneli ana sayfanın kamera hareketlerini, sahne geçişlerini, dünya küresini, lojistik akışını ve altbilgiyi geliştirir. İç sayfalar V1.0 iskeletleriyle açılır.
+Bağımsız kurumsal B2B web sitesi projesi. V1.4, V1.3 ana sayfası ile birlikte Türkçe ve İngilizce 10 iç sayfa tasarımı sunar.
 
 ## Yerel geliştirme
 
@@ -16,10 +16,10 @@ Geliştirme adresi `http://localhost:3000` üzerindeki `/` yolu, varsayılan Tü
 ```sh
 pnpm typecheck
 pnpm build
-pnpm start --hostname 127.0.0.1 --port 3103
+pnpm start --hostname 127.0.0.1 --port 3104
 ```
 
-Üretim önizlemesi yerelde `http://127.0.0.1:3103/tr` ve `http://127.0.0.1:3103/en` adreslerinde çalışır.
+Üretim önizlemesi yerelde `http://127.0.0.1:3104/tr` ve `http://127.0.0.1:3104/en` adreslerinde çalışır.
 
 ## Klasör yapısı
 
@@ -31,6 +31,7 @@ pnpm start --hostname 127.0.0.1 --port 3103
 | `src/i18n/` | Dil ayarları, yerelleştirilmiş adresler ve tip kontrollü metinler |
 | `src/components/` | Ortak üst menü, dil seçici, altbilgi ve bağlantılar |
 | `src/components/home/` | Ana sayfa sahneleri, GSAP ve Lenis akışı, Three.js dünya küresi |
+| `src/components/interior/` | İç sayfalar, onaylı içerik veri yapıları, formlar ve kaydırma hareketleri |
 | `src/app/globals.css`, `public/fonts/` | Tasarım değişkenleri, tipografi ve yerel WOFF2 fontları |
 | `public/media/` | WebP ve AVIF sahne görselleri, WebGL dokuları |
 | `src/config/`, `src/lib/seo.ts` | Site adresi, dizine ekleme ayarı ve sayfa metaverileri |
@@ -42,7 +43,9 @@ Sayfa kimlikleri ve iki dildeki adresler `src/i18n/routes.ts` dosyasında tanım
 
 `.env.example`, yerel yapılandırma için `.env.local` dosyasına kopyalanabilir. `SITE_URL` doğrulanmış HTTPS ana adresidir. Derlemede bu adres sağlandığında `canonical` ve `hreflang` bağlantıları üretilir. `SITE_INDEXABLE=true` yalnızca yayın onayının ardından doğrulanmış `SITE_URL` ile birlikte kullanılır. Varsayılan derleme taramayı ve dizine eklemeyi kapatır. Dizine ekleme açıldığında site haritasında 22 yerelleştirilmiş adres ve dil eşleri yer alır.
 
-GEO ve yapılandırılmış veri çalışması, doğrulanmış firma bilgileri ve onaylı çok dilli içerik hazır olduğunda yapılacaktır. İletişim ve teklif talebi sayfaları bu sürümde iskelet olarak yer alır. Lighthouse 90+ performans hedefi, yayın öncesi ölçümler için geçerlidir.
+GEO ve yapılandırılmış veri çalışması, doğrulanmış firma bilgileri ve onaylı çok dilli içerik hazır olduğunda yapılacaktır. Lighthouse 90+ performans hedefi, yayın öncesi ölçümler için geçerlidir.
+
+Onaylı ürün, haber, doküman ve iletişim verileri `src/components/interior/approved-content.ts` üzerinden eklenir. İletişim ve iş ortaklığı formları tarayıcıda taslak önizlemesi sunar. Dört adımlı teklif taslağı `sessionStorage` ile aynı sekmede tutulur. Sunucuya veri iletimi ve e-posta zinciri V1.5 kapsamındadır.
 
 ## Görsel ve etkileşim kaynakları
 
