@@ -1,0 +1,81 @@
+import { siteName } from '@/config/site';
+import { languageNames, locales, type Locale } from '@/i18n/locales';
+import { messages } from '@/i18n/messages';
+import { pageIds, pagePath, type PageId } from '@/i18n/routes';
+import { Icon } from './icons';
+import { SiteLink } from './site-link';
+import { SiteMenu } from './site-menu';
+
+const primaryPages = ['company', 'trade', 'network', 'logistics'] as const;
+const footerGroups = [
+  ['sectors', 'products', 'trade', 'network', 'logistics'],
+  ['company', 'partnership', 'media', 'contact', 'quote'],
+] as const satisfies readonly (readonly PageId[])[];
+
+function Wordmark({ locale }: { locale: Locale }) {
+  return (
+    <SiteLink className="wordmark" href={pagePath(locale, 'home')} aria-label={siteName}>
+      <span>KAYABAŞ MAKİNA</span>
+      <small>{locale === 'tr' ? 'DIŞ TİCARET' : 'FOREIGN TRADE'}</small>
+    </SiteLink>
+  );
+}
+
+export function SiteHeader({ locale, page }: { locale: Locale; page: PageId }) {
+  const copy = messages[locale];
+  const links = (ids: readonly PageId[]) => ids.map((id) => (
+    <li key={id}>
+      <SiteLink href={pagePath(locale, id)} aria-current={page === id ? 'page' : undefined}>{copy.pages[id]}</SiteLink>
+    </li>
+  ));
+
+  return (
+    <header className={page === 'home' ? 'site-header site-header--overlay' : 'site-header'} id="site-top">
+      <a className="skip-link" href="#content">{copy.skipToContent}</a>
+      <div className="shell header-inner">
+        <Wordmark locale={locale} />
+        <nav className="primary-nav" aria-label={copy.navigation}><ul>{links(primaryPages)}</ul></nav>
+        <div className="header-actions">
+          <nav className="languages" aria-label={copy.language}>
+            {locales.map((language) => (
+              <SiteLink key={language} href={pagePath(language, page)} lang={language} hrefLang={language} aria-label={languageNames[language]} aria-current={language === locale ? 'true' : undefined}>
+                {language.toUpperCase()}
+              </SiteLink>
+            ))}
+          </nav>
+          <SiteLink className="outline-link header-quote" href={pagePath(locale, 'quote')}>
+            {copy.pages.quote}<Icon name="arrow" />
+          </SiteLink>
+          <SiteMenu label={copy.navigation}><nav aria-label={copy.navigation}><ul>{links(pageIds)}</ul></nav></SiteMenu>
+        </div>
+      </div>
+    </header>
+  );
+}
+
+export function SiteFooter({ locale }: { locale: Locale }) {
+  const copy = messages[locale];
+  const labels = locale === 'tr' ? ['Ticaret', 'Kurumsal'] : ['Trade', 'Company'];
+  return (
+    <footer className="site-footer">
+      <div className="shell">
+        <div className="footer-main">
+          <div className="footer-brand">
+            <Wordmark locale={locale} />
+            <p>{locale === 'tr' ? 'Sınırların Ötesinde.' : 'Beyond Borders.'}</p>
+          </div>
+          {footerGroups.map((group, index) => (
+            <nav key={labels[index]} aria-label={labels[index]}>
+              <h2>{labels[index]}</h2>
+              <ul>{group.map((id) => <li key={id}><SiteLink href={pagePath(locale, id)}>{copy.pages[id]}</SiteLink></li>)}</ul>
+            </nav>
+          ))}
+        </div>
+        <div className="footer-base">
+          <small>© {siteName}</small>
+          <a href="#site-top">{locale === 'tr' ? 'Yukarı dön' : 'Back to top'} <Icon name="up" /></a>
+        </div>
+      </div>
+    </footer>
+  );
+}

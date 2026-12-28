@@ -1,6 +1,6 @@
 # Kayabaş Makina Dış Ticaret
 
-Bağımsız kurumsal B2B web sitesi projesi. V1.0, teknik altyapıyı ve iki dilde 11 sayfa iskeletini kapsar.
+Bağımsız kurumsal B2B web sitesi projesi. V1.1, iki dilde yedi sahneli ana sayfayı, ortak gezinmeyi ve altbilgiyi içerir. İç sayfalar V1.0 iskeletleriyle açılır.
 
 ## Yerel geliştirme
 
@@ -16,8 +16,10 @@ Geliştirme adresi `http://localhost:3000` üzerindeki `/` yolu, varsayılan Tü
 ```sh
 pnpm typecheck
 pnpm build
-pnpm start
+pnpm start --hostname 127.0.0.1 --port 3100
 ```
+
+Üretim önizlemesi yerelde `http://127.0.0.1:3100/tr` ve `http://127.0.0.1:3100/en` adreslerinde çalışır.
 
 ## Klasör yapısı
 
@@ -27,7 +29,10 @@ pnpm start
 | `src/app/[locale]/layout.tsx` | Dile göre belge yerleşimi ve HTML `lang` değeri |
 | `src/app/robots.ts`, `src/app/sitemap.ts` | Tarama kuralları ve çok dilli site haritası |
 | `src/i18n/` | Dil ayarları, yerelleştirilmiş adresler ve tip kontrollü metinler |
-| `src/components/` | Ortak sayfa iskeleti, menü, dil seçici ve bağlantılar |
+| `src/components/` | Ortak üst menü, dil seçici, altbilgi ve bağlantılar |
+| `src/components/home/` | Ana sayfa sahneleri, GSAP ve Lenis akışı, Three.js dünya küresi |
+| `src/app/globals.css`, `public/fonts/` | Tasarım değişkenleri, tipografi ve yerel WOFF2 fontları |
+| `public/media/` | WebP ve AVIF sahne görselleri, WebGL dokuları |
 | `src/config/`, `src/lib/seo.ts` | Site adresi, dizine ekleme ayarı ve sayfa metaverileri |
 | `next.config.ts`, `postcss.config.mjs` | AVIF ve WebP desteği, kök yönlendirmesi ve Tailwind CSS |
 
@@ -37,4 +42,11 @@ Sayfa kimlikleri ve iki dildeki adresler `src/i18n/routes.ts` dosyasında tanım
 
 `.env.example`, yerel yapılandırma için `.env.local` dosyasına kopyalanabilir. `SITE_URL` doğrulanmış HTTPS ana adresidir. Derlemede bu adres sağlandığında `canonical` ve `hreflang` bağlantıları üretilir. `SITE_INDEXABLE=true` yalnızca yayın onayının ardından doğrulanmış `SITE_URL` ile birlikte kullanılır. Varsayılan derleme taramayı ve dizine eklemeyi kapatır. Dizine ekleme açıldığında site haritasında 22 yerelleştirilmiş adres ve dil eşleri yer alır.
 
-GEO ve yapılandırılmış veri çalışması, doğrulanmış firma bilgileri ve onaylı çok dilli içerik hazır olduğunda yapılacaktır. İletişim ve teklif talebi sayfaları bu sürümde iskelet olarak yer alır. GSAP, ScrollTrigger, Lenis ve Three.js bağımlılıkları sonraki aşamaya hazırdır. Tasarım onayının ardından animasyon ve 3D bileşenleri ihtiyaç duyulan sayfalarda yüklemek ve azaltılmış hareket tercihini desteklemek planlanır. Lighthouse 90+ hedefi, onaylı içerik ve görseller eklendiğinde ölçülecektir.
+GEO ve yapılandırılmış veri çalışması, doğrulanmış firma bilgileri ve onaylı çok dilli içerik hazır olduğunda yapılacaktır. İletişim ve teklif talebi sayfaları bu sürümde iskelet olarak yer alır. Lighthouse 90+ performans hedefi, yayın öncesi ölçümler için geçerlidir.
+
+## V1.1 görsel ve etkileşim kaynakları
+
+- Zephyr’deki serif ve sans serif vurgu karşıtlığı ana başlığa, Umbral’daki kamera yaklaşması ve tipografik duraklar fotoğraf sahnelerine, Selene’deki katmanlı parallax ve kaydırma kontrollü akış dünya ve lojistik sahnelerine uyarlandı. [Zephyr](https://www.scrolltide.co/templates/zephyr) · [Umbral](https://www.scrolltide.co/templates/umbral) · [Selene](https://www.scrolltide.co/templates/selene)
+- Dokuz sahne görseli `07_EXPORT/web-assets` altından alınan 1670–1672 × 941–942 piksel PNG kaynaklardan üretildi. `Hero Cargo Ship.png`, gemi görselinin kaynak adıdır. Tam boy WebP ve AVIF kopyaları ile gemi görselinin 930 piksel mobil seçenekleri hazırlandı. `01_LOGO` boş olduğu için ortak gezinmede firma adı metin olarak gösterilir. Sahne görselleri konsept görselleridir.
+- Dünya dokularında NASA Earth Observatory’nin Blue Marble Next Generation gündüz görüntüsü ve Black Marble 2016 gece görüntüsü kullanılır. Altın yaylar temsili rotalardır. [Blue Marble](https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/) · [Black Marble](https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/)
+- Dünya küresinin WebGL modülü sahneye yaklaşınca yüklenir. WebGL2 kullanılamazsa kaynak dünya görseli gösterilir. Lojistik panelleri geniş ekranda kaydırmayla yatay ilerler. Küçük ekranda ve azaltılmış hareket tercihinde sayfa doğal akışta ilerler.
