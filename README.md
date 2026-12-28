@@ -1,6 +1,6 @@
 # Kayabaş Makina Dış Ticaret
 
-Bağımsız kurumsal B2B web sitesi projesi. V1.5, mevcut Türkçe ve İngilizce arayüzlere doğrulamalı formlar, teklif PDF çıktısı ve statik demo desteği ekler.
+Bağımsız kurumsal B2B web sitesi projesi. V1.7, mevcut Türkçe ve İngilizce arayüzlerde arama metaverisini, yapılandırılmış veriyi ve talep akışlarını açıklayan içerikleri tamamlar.
 
 ## Yerel geliştirme
 
@@ -16,10 +16,10 @@ Geliştirme adresi `http://localhost:3000` üzerindeki `/` yolu, varsayılan Tü
 ```sh
 pnpm typecheck
 pnpm build
-pnpm start --hostname 127.0.0.1 --port 3105
+pnpm start --hostname 127.0.0.1 --port 3107
 ```
 
-Üretim önizlemesi yerelde `http://127.0.0.1:3105/tr` ve `http://127.0.0.1:3105/en` adreslerinde çalışır.
+Üretim önizlemesi yerelde `http://127.0.0.1:3107/tr` ve `http://127.0.0.1:3107/en` adreslerinde çalışır.
 
 ## Klasör yapısı
 
@@ -43,11 +43,46 @@ Sayfa kimlikleri ve iki dildeki adresler `src/i18n/routes.ts` dosyasında tanım
 
 ## SEO ve yayın ayarları
 
-`.env.example`, yerel yapılandırma için `.env.local` dosyasına kopyalanabilir. `SITE_URL` doğrulanmış HTTPS ana adresidir. Derlemede bu adres sağlandığında `canonical` ve `hreflang` bağlantıları üretilir. `SITE_INDEXABLE=true` yalnızca yayın onayının ardından doğrulanmış `SITE_URL` ile birlikte kullanılır. Varsayılan derleme taramayı ve dizine eklemeyi kapatır. Dizine ekleme açıldığında site haritasında 22 yerelleştirilmiş adres ve dil eşleri yer alır.
+`.env.example`, yerel yapılandırma için `.env.local` dosyasına kopyalanabilir. Doğrulanmış ana HTTPS adresini, alt yol içermeyen bir origin olarak `SITE_URL` ile derleme sırasında verin. Kök dizindeki Node derlemesi bu adresten her sayfanın kendi canonical URL’sini, karşılıklı `tr` ve `en` dil eşlerini, Türkçe sayfaya yönelen `x-default` bağlantısını ve Open Graph görsel URL’sini üretir. Yerel önizlemede `SITE_URL` boş bırakılır. Statik müşteri demosu, ortam değerleri verilse bile canonical ve dizine ekleme yapılandırmasını kullanmaz. [Google çok dilli sayfa rehberi](https://developers.google.com/search/docs/specialty/international/localized-versions)
 
-GEO ve yapılandırılmış veri çalışması, doğrulanmış firma bilgileri ve onaylı çok dilli içerik hazır olduğunda yapılacaktır. Lighthouse 90+ performans hedefi, yayın öncesi ölçümler için geçerlidir.
+`SITE_INDEXABLE=true` yayın ve dizine ekleme onayıyla birlikte kullanılır. `SITE_CRAWL_SEARCH` Googlebot, Bingbot, OAI-SearchBot ve diğer arama tarayıcılarının grubunu yönetir. `SITE_CRAWL_TRAINING` GPTBot ve kodda listelenen model eğitimi ile veri toplama amaçlı kullanıcı aracı grubunu bağımsız yönetir. Üretim varsayılanı aramaya izin verir, eğitim grubunu kapalı tutar. Özel tarayıcı grupları `src/config/site.ts` dosyasındadır. Arama erişimi etkinse, XML site haritası 22 adresi dil eşleriyle listeler. [OpenAI tarayıcıları](https://developers.openai.com/api/docs/bots)
 
-Onaylı firma ve iletişim bilgileri `src/data/company.ts`, ürün ve ürün katalogları `src/data/portfolio.ts`, haber ve kurumsal dokümanlar `src/data/publications.ts` üzerinden eklenir. İçerikler tip kontrollüdür ve ileride aynı veri sözleşmelerini kullanan bir CMS bağlanabilir.
+Müşteri demosu `noindex, nofollow` içerir. Genel erişime açılan bir demoda arama tarayıcılarının `noindex` etiketini okuyabilmesi gerekir. Bir alt dizinde barındırılan demoda tarama kuralları host kökündeki `robots.txt` üzerinden geçerlidir. Gizli demo için hosting erişim kontrolü kullanın. [Google noindex rehberi](https://developers.google.com/search/docs/crawling-indexing/block-indexing)
+
+### GEO, AEO ve yapılandırılmış veri
+
+Firma adı ve tanımı `src/data/company.ts` üzerinden yönetilir. Başlık, açıklama, talep adımları ve temsili rota bilgileri ilk HTML’de bulunur. Mevcut sayfa kompozisyonlarındaki metinler, ziyaretçilerin faaliyetin kapsamı, tedarik hazırlığı, ithalat ve ihracat talepleri, teklif özeti ve iş ortaklığı başvurusu hakkındaki sorularına yanıt verir.
+
+| Sayfa | Türkçe soru | English question |
+| --- | --- | --- |
+| Faaliyet Alanları | Kayabaş Makina Dış Ticaret hangi alanlarda faaliyet gösteriyor? | What areas does Kayabaş Makina Foreign Trade cover? |
+| Ürün Portföyü | Uluslararası ürün tedarik süreci nasıl işliyor? | How do I prepare an international sourcing request? |
+| İthalat ve İhracat | İthalat ve ihracat talepleri nasıl iletiliyor? | How do I submit an import or export enquiry? |
+| Teklif Talebi | Teklif talebi nasıl oluşturuluyor? | How do I create a quote request? |
+| İş Ortaklığı | İş ortaklığı başvurusu nasıl yapılıyor? | How do I apply for a business partnership? |
+
+| Sayfa | Türkçe arama niyeti | English search intent |
+| --- | --- | --- |
+| Faaliyet Alanları | Dış ticaret, uluslararası ticaret | International trade |
+| Ürün Portföyü | Endüstriyel ürün tedariki | Industrial sourcing, industrial procurement |
+| İthalat ve İhracat | İthalat ve ihracat talebi | Import and export request |
+| Tedarik ve Lojistik | Tedarik zinciri planlaması | Global supply chain planning |
+| İş Ortaklığı | Endüstriyel iş ortaklığı başvurusu | International business partnership enquiry |
+| Teklif Talebi | B2B teklif taslağı ve PDF özeti | B2B quote draft and PDF summary |
+
+Konu eşlemesi Türkçe ve İngilizce terim araştırmasına, yayınlanan içeriklere ve form seçeneklerine dayanır. Şirketin fiilî hizmet kapsamı için onaylı kayıtlar beklenir. [T.C. Ticaret Bakanlığı ihracat rehberi](https://ticaret.gov.tr/gumruk-islemleri/sikca-sorulan-sorular/ticari/ihracat) · [T.C. Ticaret Bakanlığı lojistik rehberi](https://etbis.ticaret.gov.tr/tr/Home/ETicaretAkademisi/lojistik-stratejisinin-kurgulanmas%C4%B1) · [U.S. International Trade Administration tedarik zinciri rehberi](https://www.trade.gov/supply-chain-services)
+
+JSON-LD, şirket ve site kimliğini ilgili sayfa türüne bağlar. `BreadcrumbList` kesin origin ile, `Service`, `Product` ve `Article` yalnızca ilgili sayfada gösterilen onaylı kayıtlar gerçek veri koleksiyonlarına eklendiğinde oluşur. Firma ve hizmet bilgileri `src/data/company.ts`, ürünler `src/data/portfolio.ts`, haber ve dokümanlar `src/data/publications.ts` üzerinden yönetilir. [Yapılandırılmış veri kuralları](https://developers.google.com/search/docs/appearance/structured-data/sd-policies)
+
+`SITE_LLMSTXT=true`, aramaya açık onaylı üretim derlemesinde deneysel `/llms.txt` rehberini etkinleştirir. Bu dosya arama sıralaması veya yapay zekâ görünürlüğü garantisi vermez. [Google yapay zekâ arama rehberi](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
+
+### Yayın onayından sonra
+
+1. Nihai alan adını, DNS erişimini ve TLS sertifikasını doğrulayın. HTTP ve diğer alan adı varyantlarını HTTPS canonical hosta kalıcı olarak yönlendirin. Yönlendirmelerde dil yolunu ve sorguyu koruyun. `SITE_URL` değerinin üretim hostuyla eşleştiğini doğrulayın. [Google canonical rehberi](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls)
+2. Google Search Console’da Domain mülkünü oluşturup Google’ın verdiği DNS kaydını ekleyin. İki dilin URL’lerini URL Denetleme ile kontrol edin ve üretim `/sitemap.xml` adresini Site Haritaları bölümünden gönderin. [Search Console mülkiyet doğrulama](https://support.google.com/webmasters/answer/9008080) · [XML site haritası gönderimi](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)
+3. Bing Webmaster Tools’ta doğrulanmış siteyi içe aktarın veya Bing’in verdiği yöntemle doğrulayın. Aynı XML dosyasını Bing site haritası bölümünden gönderin. [Bing Webmaster Tools site doğrulama](https://www.bing.com/webmasters/help/add-and-verify-site-12184f8b)
+4. IndexNow için üretim hostu adına gerçek bir anahtar oluşturun ve anahtar dosyasını aynı hosttan servis edin. Yayın, güncelleme veya kaldırma sonrasında değişen üretim URL’lerini IndexNow’a bildirin. [IndexNow kurulum rehberi](https://www.indexnow.org/documentation)
+5. Google Analytics 4 için onaylı mülkte üretim alan adına ait Web veri akışını oluşturun. Verilen Ölçüm Kimliğini ve gerekli izin ayarlarını uygulayın. Tek sayfa gezinmesinde sayfa görüntülemelerini ve izin durumunu DebugView ile doğrulayın. [GA4 kurulumu](https://support.google.com/analytics/answer/9304153)
 
 ## Formlar ve SMTP
 

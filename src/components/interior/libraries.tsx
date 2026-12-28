@@ -66,7 +66,7 @@ function ProductDetail({ locale, product }: { locale: Locale; product: Product }
   const t = (copy: Translation) => local(locale, copy);
   const link = `${pagePath(locale, 'quote')}?product=${encodeURIComponent(product.id)}` as const;
   return (
-    <details className="product-detail">
+    <details className="product-detail" id={'product-' + product.id}>
       <summary>{t(product.name)} <Icon name="plus" /></summary>
       <p>{t(product.summary)}</p>
       {product.images?.map(({src, alt}) => (
@@ -102,7 +102,7 @@ export function MediaLibrary({ locale, articles, documents }: {
         {selected ? <MediaArticle article={selected} locale={locale} onBack={() => setSelected(null)} /> : (
           <div className="media-grid" aria-live="polite">
             {visible.length === 0 ? <div className="media-empty"><p className="inner-eyebrow">{t(['Yayın akışı', 'Publication feed'])}</p><p>{t(['Bu kategoride yayımlanmış içerik bulunmuyor.', 'There are no published entries in this category.'])}</p></div> : (
-              visible.map((article) => <article key={article.id}>
+              visible.map((article) => <article key={article.id} id={'article-' + article.id}>
                 <time dateTime={article.date}>{formatDate(article.date, locale)}</time>
                 <h3>{t(article.title)}</h3><p>{t(article.excerpt)}</p>
                 <button className="outline-link" type="button" onClick={() => setSelected(article)}>{t(['Haberi okuyun', 'Read the article'])}<Icon name="arrow" /></button>
@@ -136,7 +136,7 @@ function formatDate(date: string, locale: Locale) {
 
 function MediaArticle({ article, locale, onBack }: { article: Article; locale: Locale; onBack: () => void }) {
   const t = (copy: Translation) => local(locale, copy);
-  return <article className="media-article">
+  return <article className="media-article" id={'article-' + article.id}>
     <button type="button" className="outline-link" onClick={onBack}><Icon name="left" />{t(['Yayın listesine dön', 'Back to publications'])}</button>
     <time dateTime={article.date}>{formatDate(article.date, locale)}</time>
     <h3>{t(article.title)}</h3>

@@ -173,7 +173,7 @@ export function QuoteWizard({ locale, products }: { locale: Locale; products: re
       <div className="quote-intro">
         <p className="inner-eyebrow">{messages[locale].pages.quote}</p>
         <h1>{t(headings.quote)}</h1>
-        <p className="inner-intro">{t(['Firma bilgilerinizi ve ticari ihtiyacınızı dört adımda bir teklif taslağına dönüştürün.', 'Build a quote draft in four steps by describing your company and commercial requirements.'])}</p>
+        <p className="inner-intro">{t(['Firma bilgilerinizi girin, talep türünü seçin ve ticari detayları ekleyin. Dördüncü adımda PDF özetini indirin.', 'Enter your company details, choose a request type and add your commercial requirements. Download the PDF summary in step four.'])}</p>
         <p className="quote-privacy">{t(['Taslağınız bu tarayıcı sekmesinde tutulur ve dil değişiminde korunur.', 'Your draft stays in this browser tab and is kept when changing languages.'])}</p>
         {staticDemo && <FormMode locale={locale} />}
       </div>

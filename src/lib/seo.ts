@@ -1,16 +1,20 @@
 import type { Metadata } from 'next';
-import { siteIndexable, siteName, siteUrl } from '@/config/site';
-import { publicPath } from '@/config/public-path';
+import { siteIndexable, siteUrl } from '@/config/site';
+import { companyNames } from '@/data/company';
+import { local } from '@/i18n/interior';
 import { defaultLocale, locales, type Locale } from '@/i18n/locales';
-import { messages } from '@/i18n/messages';
 import { pagePath, type PageId } from '@/i18n/routes';
+import { pageSearchCopy } from '@/i18n/seo';
+import { sceneImages } from '@/components/home/scene-picture';
 
-export function languageAlternates(page: PageId, origin?: URL): Record<string, string> {
-  const href = (locale: Locale) => {
-    const path = publicPath(pagePath(locale, page));
-    return origin ? new URL(path, origin).href : path;
-  };
+const socialImages = {
+  home: 'hero', company: 'industry', sectors: 'industry', products: 'industry', trade: 'port',
+  network: 'earth', logistics: 'hero', partnership: 'partnership', media: 'port', contact: 'contact',
+  quote: 'contact',
+} as const satisfies Record<PageId, keyof typeof sceneImages>;
 
+export function languageAlternates(page: PageId, origin: URL): Record<string, string> {
+  const href = (locale: Locale) => new URL(pagePath(locale, page), origin).href;
   return Object.fromEntries([
     ...locales.map((locale) => [locale, href(locale)] as const),
     ['x-default', href(defaultLocale)] as const,
@@ -18,21 +22,35 @@ export function languageAlternates(page: PageId, origin?: URL): Record<string, s
 }
 
 export function pageMetadata(locale: Locale, page: PageId): Metadata {
-  const title = page === 'home' ? siteName : `${messages[locale].pages[page]} | ${siteName}`;
-  const path = publicPath(pagePath(locale, page));
-
+  const content = pageSearchCopy[page];
+  const siteName = local(locale, companyNames);
+  const title = local(locale, content.title) + ' | ' + siteName;
+  const description = local(locale, content.description);
+  const canonical = siteUrl && new URL(pagePath(locale, page), siteUrl).href;
+  const image = sceneImages[socialImages[page]];
+  const socialImage = siteUrl && {
+    url: new URL('/media/scenes/' + image.file + '.webp', siteUrl),
+    alt: local(locale, image.alt),
+  };
   return {
     title,
+    description,
     robots: { index: siteIndexable, follow: siteIndexable },
     openGraph: {
-      title,
-      siteName,
-      type: 'website',
-      ...(siteUrl && { url: path }),
+      title, description, siteName, type: 'website',
+      locale: locale === 'tr' ? 'tr_TR' : 'en_US',
+      alternateLocale: [locale === 'tr' ? 'en_US' : 'tr_TR'],
+      ...(canonical && { url: canonical }),
+      ...(socialImage && { images: [socialImage] }),
     },
-    ...(siteUrl && {
+    twitter: {
+      card: socialImage ? 'summary_large_image' : 'summary',
+      title, description,
+      ...(socialImage && { images: [socialImage] }),
+    },
+    ...(siteUrl && canonical && {
       metadataBase: siteUrl,
-      alternates: { canonical: path, languages: languageAlternates(page) },
+      alternates: { canonical, languages: languageAlternates(page, siteUrl) },
     }),
   };
 }

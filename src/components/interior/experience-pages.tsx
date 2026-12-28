@@ -4,7 +4,7 @@ import { homeCopy } from '@/i18n/home';
 import { headings, logisticsModes, local, type Translation } from '@/i18n/interior';
 import type { Locale } from '@/i18n/locales';
 import { messages } from '@/i18n/messages';
-import { InteriorLink } from './primitives';
+import { ApprovedServices, InteriorLink } from './primitives';
 
 const transports = [sceneImages.hero, sceneImages.air, sceneImages.land, sceneImages.warehouse];
 
@@ -20,7 +20,7 @@ export function NetworkPage({ locale }: { locale: Locale }) {
             <h1>{t(headings.network)}</h1>
             <p className="inner-intro">{t(['Dünya küresini döndürün, gece ışıklarını ve temsili rota katmanını keşfedin.', 'Rotate the globe and explore the night lights and illustrative route layer.'])}</p>
           </div>
-          <GlobePanel copy={homeCopy[locale].globe} fallback={<ScenePicture image={sceneImages.earth} priority />} />
+          <GlobePanel copy={homeCopy[locale].globe} fallback={<ScenePicture locale={locale} image={sceneImages.earth} priority />} />
         </div>
       </section>
       <section className="shell network-notes inner-section" data-inner-reveal>
@@ -42,7 +42,7 @@ export function LogisticsPage({ locale }: { locale: Locale }) {
           <div className="transport-reel" data-transport-reel>
             {logisticsModes.map(({label, description}, index) => (
               <section className="transport-frame" key={label[0]} aria-labelledby={'transport-title-' + index}>
-                <ScenePicture image={transports[index]} priority={index === 0} />
+                <ScenePicture locale={locale} image={transports[index]} priority={index === 0} />
                 <div className="shell transport-frame-content">
                   {index === 0 && <div className="transport-intro"><p className="inner-eyebrow">{nav.logistics}</p><h1>{t(headings.logistics)}</h1></div>}
                   <p className="inner-eyebrow">{t(['Sahne', 'Chapter'])} 0{index+1} / 04</p>
@@ -63,6 +63,7 @@ export function LogisticsPage({ locale }: { locale: Locale }) {
         <h2>{t(['Yükünüz için birlikte plan yapalım.', 'Let’s plan your shipment.'])}</h2>
         <InteriorLink locale={locale} page="quote" gold>{nav.quote}</InteriorLink>
       </div>
+      <ApprovedServices locale={locale} page="logistics" />
     </>
   );
 }

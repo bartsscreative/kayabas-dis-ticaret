@@ -12,8 +12,8 @@ export function PartnershipPage({ locale }: { locale: Locale }) {
   const nav = messages[locale].pages;
   return (
     <>
-      <InteriorHero name={nav.partnership} title={t(headings.partnership)} composition="centre" image={sceneImages.partnership}
-        intro={t(['Tedarikçi, distribütör ve ticari iş ortaklığı görüşmeleri için ilk adımı atın.', 'Start a conversation about supplier, distributor or commercial partnerships.'])}>
+      <InteriorHero locale={locale} name={nav.partnership} title={t(headings.partnership)} composition="centre" image={sceneImages.partnership}
+        intro={t(['Tedarikçi, distribütör veya ticari iş ortağı başvurusunu seçin. Firma bilgilerinizi ve iş birliği önerinizi formda paylaşın.', 'Choose a supplier, distributor or commercial partnership application. Enter your company details and describe how you would like to work together.'])}>
         <a href="#basvuru" className="outline-link outline-link--gold">{t(['Başvuru taslağı', 'Application draft'])}</a>
       </InteriorHero>
       <section className="shell inner-section partnership-paths" data-inner-reveal>
@@ -38,7 +38,7 @@ export function ContactPage({ locale }: { locale: Locale }) {
   const contactInfo = Boolean(location.address || location.phone || location.email);
   return (
     <>
-      <InteriorHero name={nav.contact} title={t(headings.contact)} image={sceneImages.contact}
+      <InteriorHero locale={locale} name={nav.contact} title={t(headings.contact)} image={sceneImages.contact}
         intro={t(['Ürün, tedarik ve dış ticaret ihtiyaçlarınızı paylaşın.', 'Tell us about your product, sourcing or international trade needs.'])}>
         <a href="#mesaj" className="outline-link outline-link--gold">{t(['Mesaj taslağı', 'Message draft'])}</a>
         <InteriorLink locale={locale} page="quote">{nav.quote}</InteriorLink>

@@ -27,11 +27,11 @@ function ChapterHeading({ chapter, id, hero = false, italic = hero }: { chapter:
   );
 }
 
-function PhotoScene({ id, chapter, image, children }: { id: string; chapter: Chapter; image: SceneImage; children: ReactNode }) {
+function PhotoScene({ locale, id, chapter, image, children }: { locale: Locale; id: string; chapter: Chapter; image: SceneImage; children: ReactNode }) {
   return (
     <section className={'photo-scene photo-scene--' + id} id={id} aria-labelledby={id + '-heading'} data-scene>
       <div className="scene-media" data-mask>
-        <div className="scene-camera" data-camera><ScenePicture image={image} /></div>
+        <div className="scene-camera" data-camera><ScenePicture locale={locale} image={image} /></div>
       </div>
       <div className="scene-veil" data-veil aria-hidden="true" />
       <div className="shell photo-content">
@@ -58,7 +58,7 @@ export function HomePage({ locale }: { locale: Locale }) {
       <section className="hero" aria-labelledby="hero-heading" data-scene data-hero>
         <div className="scene-media">
           <div className="scene-camera" data-camera>
-            <div className="hero-plane" data-hero-plane><ScenePicture image={sceneImages.hero} priority /></div>
+            <div className="hero-plane" data-hero-plane><ScenePicture locale={locale} image={sceneImages.hero} priority /></div>
           </div>
         </div>
         <div className="hero-light" data-hero-light aria-hidden="true" />
@@ -85,12 +85,12 @@ export function HomePage({ locale }: { locale: Locale }) {
             <ChapterHeading chapter={copy.network} id="network-heading" />
             <div className="scene-actions" data-reveal>{pageLink('network')}</div>
           </div>
-          <GlobePanel copy={copy.globe} fallback={<ScenePicture image={sceneImages.earth} />} />
+          <GlobePanel copy={copy.globe} fallback={<ScenePicture locale={locale} image={sceneImages.earth} />} />
         </div>
       </section>
 
-      <PhotoScene id="trade" chapter={copy.trade} image={sceneImages.port}>{pageLink('trade', true)}</PhotoScene>
-      <PhotoScene id="industry" chapter={copy.industry} image={sceneImages.industry}>{pageLink('products', true)}</PhotoScene>
+      <PhotoScene locale={locale} id="trade" chapter={copy.trade} image={sceneImages.port}>{pageLink('trade', true)}</PhotoScene>
+      <PhotoScene locale={locale} id="industry" chapter={copy.industry} image={sceneImages.industry}>{pageLink('products', true)}</PhotoScene>
 
       <section className="logistics-scene" id="logistics" aria-labelledby="logistics-heading" data-scene>
         <div className="logistics-stage" data-logistics>
@@ -109,7 +109,7 @@ export function HomePage({ locale }: { locale: Locale }) {
             <ol className="logistics-track" data-track>
               {transport.map((image, index) => (
                 <li className="transport-panel" key={image.file}>
-                  <ScenePicture image={image} />
+                  <ScenePicture locale={locale} image={image} />
                   <div className="transport-caption">
                     <span aria-hidden="true">0{index + 1}</span>
                     <h3>{copy.modes[index]}</h3>
@@ -121,10 +121,10 @@ export function HomePage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <PhotoScene id="partnership" chapter={copy.partnership} image={sceneImages.partnership}>
+      <PhotoScene locale={locale} id="partnership" chapter={copy.partnership} image={sceneImages.partnership}>
         {pageLink('partnership', true)}{pageLink('quote')}
       </PhotoScene>
-      <PhotoScene id="contact" chapter={copy.contact} image={sceneImages.contact}>
+      <PhotoScene locale={locale} id="contact" chapter={copy.contact} image={sceneImages.contact}>
         {pageLink('quote', true)}{pageLink('contact')}
       </PhotoScene>
       <HomeMotion />
