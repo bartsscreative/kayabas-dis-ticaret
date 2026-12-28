@@ -32,7 +32,7 @@ export function Honeypot({ onChange }: { onChange: (value: string) => void }) {
 
 export function FormMode({ locale }: { locale: Locale }) {
   return <p className="form-note">{local(locale, staticDemo
-    ? ['Statik demo · Test modu. Bu sayfa verileri sunucuya iletmez veya e-posta göndermez.', 'Static demo · Test mode. This page does not send data to a server or send email.']
+    ? ['Statik demo · Test modu. Yalnızca örnek bilgiler kullanın. Veriler gönderilmez.', 'Static demo · Test mode. Use sample information only. Nothing is submitted.']
     : ['E-posta gönderimi sunucu ayarına bağlıdır. Test modu sonucu ayrıca gösterilir.', 'Email delivery depends on server configuration. Test-mode results are identified separately.'])}</p>;
 }
 

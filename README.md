@@ -1,6 +1,6 @@
 # Kayabaş Makina Dış Ticaret
 
-Bağımsız kurumsal B2B web sitesi projesi. V1.7, mevcut Türkçe ve İngilizce arayüzlerde arama metaverisini, yapılandırılmış veriyi ve talep akışlarını açıklayan içerikleri tamamlar.
+Bağımsız kurumsal B2B web sitesi projesi. V2.0, Türkçe ve İngilizce siteyi tasarım onayı için GitHub Pages müşteri önizlemesi olarak paketler.
 
 ## Yerel geliştirme
 
@@ -96,7 +96,13 @@ Gizli SMTP bilgileri yerelde `.env.local` dosyasından veya hosting ortamının 
 - **FTP veya dosya tabanlı hosting** için aynı `out/` çıktısı hedef dizine uygun `SITE_BASE_PATH` ile oluşturulur. Statik sunucunun dizinlerde `index.html` servis etmesi gerekir. FTP erişimi şifreli FTPS veya SFTP desteğiyle kullanılabilir. Statik demo form verisi iletmez ve test modu bilgisi her formda görünür.
 - **Gerçek form teslimi** için Node.js destekleyen bir hosting ortamında `pnpm build` ve `pnpm start` kullanılır. Gönderim, SMTP ayarlarıyla çalışır. GitHub Pages veya yalnızca dosya sunan FTP hostingi bu sunucu uç noktasını çalıştırmaz.
 
-Statik demo her zaman `noindex` olarak derlenir. Node.js önizlemesi de varsayılan olarak dizine kapalıdır. Bu sürümde herhangi bir dağıtım yapılmadı.
+Statik demo her zaman `noindex` olarak derlenir. Node.js önizlemesi de varsayılan olarak dizine kapalıdır.
+
+### GitHub Pages otomatik dağıtımı
+
+Bağımsız depoda Pages kaynağını **GitHub Actions** olarak seçin. `.github/workflows/pages.yml`, `main` güncellemelerinde ve elle başlatıldığında kilitli bağımlılıkları kurar, tip kontrolünü çalıştırır ve statik çıktıyı Pages'e yükler. `actions/configure-pages` çıktısındaki `base_path`, Next.js `basePath` ve yerel varlık yolları için kullanılır. Next.js, `_next` dosyalarına da bu alt yolu uygular. Ayrı bir CDN `assetPrefix` ayarı gerekmez.
+
+Önizleme depo adı `kayabas-dis-ticaret` için yerel dağıtım paketi `SITE_BASE_PATH=/kayabas-dis-ticaret` ile üretilir. Statik çıktı sunucu API'si veya SMTP gerektirmez. Dil sayfaları dizin bazlı `index.html` dosyaları olarak servis edilir. Bağlantıyı bilen kişiler önizlemeyi açabilir. `noindex, nofollow` tarama ve dizine ekleme yönergeleridir. Erişim kısıtlaması gerektiğinde kimlik doğrulaması sunan bir barındırma ortamı gerekir.
 
 ## Görsel ve etkileşim kaynakları
 
