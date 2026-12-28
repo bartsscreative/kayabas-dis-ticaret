@@ -239,9 +239,10 @@
   min-height: 100svh;
   padding-block: clamp(2.4rem, 6vh, 6rem);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-content: center;
 }
-[data-horizontal] .logistics-window { overflow: clip; }
+[data-horizontal] .logistics-window { min-width: 0; overflow: clip; }
 [data-horizontal] .logistics-track {
   display: flex;
   width: max-content;
@@ -255,6 +256,9 @@
   .network-copy .scene-title { font-size: clamp(3.15rem, 8.5vw, 5rem); }
   .globe-stage { height: clamp(20rem, 70vw, 34rem); }
   .photo-scene--industry .photo-copy { max-width: 75%; }
+}
+@media (pointer: coarse) and (max-width: 64rem) {
+  .logistics-track { grid-template-columns: 1fr; }
 }
 @media (max-width: 40rem) {
   .hero { min-height: max(42rem, 100svh); }
