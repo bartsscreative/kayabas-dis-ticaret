@@ -34,6 +34,7 @@ export function GlobePanel({ copy, fallback }: { copy: GlobeCopy; fallback: Reac
         }
 
         controller.current = globe;
+        globe.setDolly(Number(target?.dataset.dolly ?? 0));
         globe.setVisible(visible);
         setReady(true);
       } catch {
@@ -51,9 +52,12 @@ export function GlobePanel({ copy, fallback }: { copy: GlobeCopy; fallback: Reac
     }, { rootMargin: '160px' });
 
     observer.observe(target);
+    const onDolly = () => controller.current?.setDolly(Number(target.dataset.dolly ?? 0));
+    target.addEventListener('globe-dolly', onDolly);
     return () => {
       disposed = true;
       observer.disconnect();
+      target.removeEventListener('globe-dolly', onDolly);
       controller.current?.dispose();
       controller.current = null;
     };
@@ -63,21 +67,11 @@ export function GlobePanel({ copy, fallback }: { copy: GlobeCopy; fallback: Reac
     <div className="globe-panel" data-ready={ready}>
       <div ref={stage} className="globe-stage" data-globe-stage role="group" aria-label={copy.label}>
         <div className="globe-fallback">{fallback}</div>
-        <div className="globe-reticle" aria-hidden="true" />
         <canvas ref={canvas} className="globe-canvas" aria-hidden="true" />
-        <div className="globe-location"><Icon name="globe" /> {copy.focus}</div>
-        {ready && (
-          <div className="globe-controls">
-            <button type="button" title={copy.rotateLeft} aria-label={copy.rotateLeft} onClick={() => controller.current?.rotate(-18)}><Icon name="left" /></button>
-            <button type="button" title={copy.rotateRight} aria-label={copy.rotateRight} onClick={() => controller.current?.rotate(18)}><Icon name="right" /></button>
-            <button type="button" title={copy.zoomIn} aria-label={copy.zoomIn} onClick={() => controller.current?.zoom(-0.36)}><Icon name="plus" /></button>
-            <button type="button" title={copy.zoomOut} aria-label={copy.zoomOut} onClick={() => controller.current?.zoom(0.36)}><Icon name="minus" /></button>
-            <button type="button" title={copy.reset} aria-label={copy.reset} onClick={() => controller.current?.reset()}><Icon name="reset" /></button>
-          </div>
-        )}
       </div>
       <div className="globe-caption">
         <div>
+          <div className="globe-location"><Icon name="globe" /> {copy.focus}</div>
           {ready ? (
             <button type="button" className="route-toggle" aria-pressed={routes} aria-describedby="route-note" onClick={() => {
               controller.current?.setRoutes(!routes);
@@ -90,6 +84,13 @@ export function GlobePanel({ copy, fallback }: { copy: GlobeCopy; fallback: Reac
         </div>
         {ready && (
           <div>
+            <div className="globe-controls">
+              <button type="button" title={copy.rotateLeft} aria-label={copy.rotateLeft} onClick={() => controller.current?.rotate(-18)}><Icon name="left" /></button>
+              <button type="button" title={copy.rotateRight} aria-label={copy.rotateRight} onClick={() => controller.current?.rotate(18)}><Icon name="right" /></button>
+              <button type="button" title={copy.zoomIn} aria-label={copy.zoomIn} onClick={() => controller.current?.zoom(-0.36)}><Icon name="plus" /></button>
+              <button type="button" title={copy.zoomOut} aria-label={copy.zoomOut} onClick={() => controller.current?.zoom(0.36)}><Icon name="minus" /></button>
+              <button type="button" title={copy.reset} aria-label={copy.reset} onClick={() => controller.current?.reset()}><Icon name="reset" /></button>
+            </div>
             <p className="globe-help">{copy.help}</p>
             <SiteLink href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/">{copy.source}</SiteLink>
           </div>

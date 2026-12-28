@@ -1,6 +1,6 @@
 # Kayabaş Makina Dış Ticaret
 
-Bağımsız kurumsal B2B web sitesi projesi. V1.1, iki dilde yedi sahneli ana sayfayı, ortak gezinmeyi ve altbilgiyi içerir. İç sayfalar V1.0 iskeletleriyle açılır.
+Bağımsız kurumsal B2B web sitesi projesi. V1.2, iki dilde yedi sahneli ana sayfanın kamera hareketlerini, dünya küresini, tam ekran menüyü ve lojistik akışını geliştirir. İç sayfalar V1.0 iskeletleriyle açılır.
 
 ## Yerel geliştirme
 
@@ -16,10 +16,10 @@ Geliştirme adresi `http://localhost:3000` üzerindeki `/` yolu, varsayılan Tü
 ```sh
 pnpm typecheck
 pnpm build
-pnpm start --hostname 127.0.0.1 --port 3100
+pnpm start --hostname 127.0.0.1 --port 3102
 ```
 
-Üretim önizlemesi yerelde `http://127.0.0.1:3100/tr` ve `http://127.0.0.1:3100/en` adreslerinde çalışır.
+Üretim önizlemesi yerelde `http://127.0.0.1:3102/tr` ve `http://127.0.0.1:3102/en` adreslerinde çalışır.
 
 ## Klasör yapısı
 
@@ -44,9 +44,10 @@ Sayfa kimlikleri ve iki dildeki adresler `src/i18n/routes.ts` dosyasında tanım
 
 GEO ve yapılandırılmış veri çalışması, doğrulanmış firma bilgileri ve onaylı çok dilli içerik hazır olduğunda yapılacaktır. İletişim ve teklif talebi sayfaları bu sürümde iskelet olarak yer alır. Lighthouse 90+ performans hedefi, yayın öncesi ölçümler için geçerlidir.
 
-## V1.1 görsel ve etkileşim kaynakları
+## Görsel ve etkileşim kaynakları
 
 - Zephyr’deki serif ve sans serif vurgu karşıtlığı ana başlığa, Umbral’daki kamera yaklaşması ve tipografik duraklar fotoğraf sahnelerine, Selene’deki katmanlı parallax ve kaydırma kontrollü akış dünya ve lojistik sahnelerine uyarlandı. [Zephyr](https://www.scrolltide.co/templates/zephyr) · [Umbral](https://www.scrolltide.co/templates/umbral) · [Selene](https://www.scrolltide.co/templates/selene)
 - Dokuz sahne görseli `07_EXPORT/web-assets` altından alınan 1670–1672 × 941–942 piksel PNG kaynaklardan üretildi. `Hero Cargo Ship.png`, gemi görselinin kaynak adıdır. Tam boy WebP ve AVIF kopyaları ile gemi görselinin 930 piksel mobil seçenekleri hazırlandı. `01_LOGO` boş olduğu için ortak gezinmede firma adı metin olarak gösterilir. Sahne görselleri konsept görselleridir.
 - Dünya dokularında NASA Earth Observatory’nin Blue Marble Next Generation gündüz görüntüsü ve Black Marble 2016 gece görüntüsü kullanılır. Altın yaylar temsili rotalardır. [Blue Marble](https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/) · [Black Marble](https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/)
-- Dünya küresinin WebGL modülü sahneye yaklaşınca yüklenir. WebGL2 kullanılamazsa kaynak dünya görseli gösterilir. Lojistik panelleri geniş ekranda kaydırmayla yatay ilerler. Küçük ekranda ve azaltılmış hareket tercihinde sayfa doğal akışta ilerler.
+- Küredeki bağımsız bulut katmanı NASA Goddard Space Flight Center, Reto Stöckli ve Robert Simmon’un Blue Marble bulut dokusunu kullanır. [NASA Blue Marble](https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/)
+- Dünya küresinin WebGL modülü sahneye yaklaşınca yüklenir. WebGL2 kullanılamazsa kaynak dünya görseli gösterilir. Lojistik sahneleri geniş ekranda sabitlenir ve kaydırmayla yatay ilerler. Küçük ekranda ve azaltılmış hareket tercihinde sayfa doğal dikey akışı kullanır.

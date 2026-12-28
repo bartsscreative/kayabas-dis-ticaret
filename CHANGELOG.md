@@ -1,5 +1,12 @@
 # Sürüm geçmişi
 
+## 1.2.0 — Advanced Cinematic Experience
+
+- Kamera hareketi ve maskeli başlıklarla tam ekran açılış, kademeli sahne geçişleri ve masaüstünde kaydırmaya bağlı sabitleme.
+- Çerçevesiz Three.js dünya küresi, NASA bulut dokusu, gece ışıkları, atmosfer, hareketli temsili rotalar ve kaydırmaya bağlı kamera mesafesi.
+- Klavye erişimli tam ekran menü, sahneye göre değişen tipografi ve numaralı lojistik akışı.
+- Küçük ekran ve azaltılmış hareket görünümü ile statik dünya alternatifi.
+
 ## 1.1.0 — Beyond Borders
 
 - Türkçe ve İngilizce yedi sahneli ana sayfa, ortak gezinme ve altbilgi.

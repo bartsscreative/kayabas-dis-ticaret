@@ -28,6 +28,16 @@ export function SiteHeader({ locale, page }: { locale: Locale; page: PageId }) {
       <SiteLink href={pagePath(locale, id)} aria-current={page === id ? 'page' : undefined}>{copy.pages[id]}</SiteLink>
     </li>
   ));
+  const languages = () => (
+    <nav className="languages" aria-label={copy.language}>
+      {locales.map((language) => (
+        <SiteLink key={language} href={pagePath(language, page)} lang={language} hrefLang={language} aria-label={languageNames[language]} aria-current={language === locale ? 'true' : undefined}>
+          {language.toUpperCase()}
+        </SiteLink>
+      ))}
+    </nav>
+  );
+  const menuLabel = locale === 'tr' ? 'Menü' : 'Menu';
 
   return (
     <header className={page === 'home' ? 'site-header site-header--overlay' : 'site-header'} id="site-top">
@@ -36,17 +46,17 @@ export function SiteHeader({ locale, page }: { locale: Locale; page: PageId }) {
         <Wordmark locale={locale} />
         <nav className="primary-nav" aria-label={copy.navigation}><ul>{links(primaryPages)}</ul></nav>
         <div className="header-actions">
-          <nav className="languages" aria-label={copy.language}>
-            {locales.map((language) => (
-              <SiteLink key={language} href={pagePath(language, page)} lang={language} hrefLang={language} aria-label={languageNames[language]} aria-current={language === locale ? 'true' : undefined}>
-                {language.toUpperCase()}
-              </SiteLink>
-            ))}
-          </nav>
+          {languages()}
           <SiteLink className="outline-link header-quote" href={pagePath(locale, 'quote')}>
             {copy.pages.quote}<Icon name="arrow" />
           </SiteLink>
-          <SiteMenu label={copy.navigation}><nav aria-label={copy.navigation}><ul>{links(pageIds)}</ul></nav></SiteMenu>
+          <SiteMenu label={menuLabel} closeLabel={locale === 'tr' ? 'Kapat' : 'Close'}>
+            <nav className="menu-links" aria-label={copy.navigation}><ul>{links(pageIds)}</ul></nav>
+            <div className="menu-bottom">
+              <Wordmark locale={locale} />
+              {languages()}
+            </div>
+          </SiteMenu>
         </div>
       </div>
     </header>
