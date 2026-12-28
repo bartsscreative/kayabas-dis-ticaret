@@ -1,4 +1,7 @@
-export const siteName = 'Kayabaş Makina Dış Ticaret';
+import { companyNames } from '@/data/company';
+import { staticDemo } from './public-path';
+
+export const siteName = companyNames[0];
 
 const configuredUrl = process.env.SITE_URL?.trim();
 
@@ -11,4 +14,4 @@ function parseSiteOrigin(value: string): URL {
 }
 
 export const siteUrl = configuredUrl ? parseSiteOrigin(configuredUrl) : undefined;
-export const siteIndexable = Boolean(siteUrl && process.env.SITE_INDEXABLE === 'true');
+export const siteIndexable = !staticDemo && Boolean(siteUrl && process.env.SITE_INDEXABLE === 'true');

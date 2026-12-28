@@ -1,3 +1,5 @@
+import { publicPath } from '@/config/public-path';
+
 export type SceneImage = {
   file: string;
   position?: string;
@@ -17,7 +19,7 @@ export const sceneImages = {
 } satisfies Record<string, SceneImage>;
 
 export function ScenePicture({ image, priority = false }: { image: SceneImage; priority?: boolean }) {
-  const base = '/media/scenes/' + image.file;
+  const base = publicPath(`/media/scenes/${image.file}`);
   return (
     <picture className="scene-picture">
       {image.mobile && (

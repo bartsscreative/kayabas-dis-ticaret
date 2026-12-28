@@ -1,12 +1,13 @@
 import type { Metadata } from 'next';
 import { siteIndexable, siteName, siteUrl } from '@/config/site';
+import { publicPath } from '@/config/public-path';
 import { defaultLocale, locales, type Locale } from '@/i18n/locales';
 import { messages } from '@/i18n/messages';
 import { pagePath, type PageId } from '@/i18n/routes';
 
 export function languageAlternates(page: PageId, origin?: URL): Record<string, string> {
   const href = (locale: Locale) => {
-    const path = pagePath(locale, page);
+    const path = publicPath(pagePath(locale, page));
     return origin ? new URL(path, origin).href : path;
   };
 
@@ -18,7 +19,7 @@ export function languageAlternates(page: PageId, origin?: URL): Record<string, s
 
 export function pageMetadata(locale: Locale, page: PageId): Metadata {
   const title = page === 'home' ? siteName : `${messages[locale].pages[page]} | ${siteName}`;
-  const path = pagePath(locale, page);
+  const path = publicPath(pagePath(locale, page));
 
   return {
     title,

@@ -3,10 +3,12 @@
 import { useState } from 'react';
 import { Icon } from '@/components/icons';
 import { SiteLink } from '@/components/site-link';
+import { publicPath } from '@/config/public-path';
+import type { Product, ProductCategory } from '@/data/portfolio';
+import type { Article, PublishedDocument, MediaCategory } from '@/data/publications';
 import { local, type Translation } from '@/i18n/interior';
 import type { Locale } from '@/i18n/locales';
 import { pagePath } from '@/i18n/routes';
-import type { Article, Document, MediaCategory, Product, ProductCategory } from './approved-content';
 
 const productCategories = [
   ['all', ['Tümü', 'All']],
@@ -67,7 +69,13 @@ function ProductDetail({ locale, product }: { locale: Locale; product: Product }
     <details className="product-detail">
       <summary>{t(product.name)} <Icon name="plus" /></summary>
       <p>{t(product.summary)}</p>
+      {product.images?.map(({src, alt}) => (
+        // Approved asset paths may also point to a company-managed asset host.
+        // eslint-disable-next-line @next/next/no-img-element
+        <img key={src} src={src.startsWith('/') ? publicPath(src as `/${string}`) : src} alt={t(alt)} loading="lazy" decoding="async" />
+      ))}
       {product.specifications.length > 0 && <dl>{product.specifications.map(({label, value}) => <div key={label[0]}><dt>{t(label)}</dt><dd>{t(value)}</dd></div>)}</dl>}
+      {product.catalogues && <DocumentLinks locale={locale} documents={product.catalogues} />}
       <SiteLink className="outline-link" href={link}>{t(['Bu ürün için teklif isteyin', 'Request a quote for this product'])}<Icon name="arrow" /></SiteLink>
     </details>
   );
@@ -76,7 +84,7 @@ function ProductDetail({ locale, product }: { locale: Locale; product: Product }
 export function MediaLibrary({ locale, articles, documents }: {
   locale: Locale;
   articles: readonly Article[];
-  documents: readonly Document[];
+  documents: readonly PublishedDocument[];
 }) {
   const t = (copy: Translation) => local(locale, copy);
   const [category, setCategory] = useState<MediaCategory | 'all'>('all');
@@ -106,11 +114,20 @@ export function MediaLibrary({ locale, articles, documents }: {
       <section className="media-documents">
         <p className="inner-eyebrow">{t(['Kaynaklar', 'Resources'])}</p>
         <h2>{t(['Doküman ve kataloglar', 'Documents and catalogues'])}</h2>
-        {documents.length ? <ul>{documents.map((document) => <li key={document.href}><SiteLink href={document.href}>{t(document.title)}</SiteLink></li>)}</ul>
+        {documents.length ? <DocumentLinks locale={locale} documents={documents} />
           : <p>{t(['Onaylı doküman ve kataloglar yayımlandığında burada yer alacak.', 'Approved documents and catalogues will appear here when published.'])}</p>}
       </section>
     </div>
   );
+}
+
+function DocumentLinks({ locale, documents }: { locale: Locale; documents: readonly PublishedDocument[] }) {
+  return <ul>{documents.map(({ href, title }) => (
+    <li key={href}>{href.startsWith('/')
+      ? <a href={publicPath(href as `/${string}`)} download>{local(locale, title)}</a>
+      : <SiteLink href={href}>{local(locale, title)}</SiteLink>}
+    </li>
+  ))}</ul>;
 }
 
 function formatDate(date: string, locale: Locale) {

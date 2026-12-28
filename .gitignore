@@ -2,6 +2,7 @@
 /.next/
 /.pnpm-store/
 /out/
+/.demo-build-*/
 /*.tsbuildinfo
 /next-env.d.ts
 .env*

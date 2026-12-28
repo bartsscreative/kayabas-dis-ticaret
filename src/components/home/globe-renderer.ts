@@ -1,3 +1,4 @@
+import { publicPath } from '@/config/public-path';
 import {
   AdditiveBlending, BackSide, BufferGeometry, CatmullRomCurve3, Color, Group, Line, LineBasicMaterial,
   Mesh, MeshBasicMaterial, PerspectiveCamera, Scene, ShaderMaterial, SphereGeometry,
@@ -170,9 +171,9 @@ export async function createGlobe(canvas: HTMLCanvasElement, onLost: () => void)
   const renderer = new WebGLRenderer({ canvas, context, alpha: true, antialias: true });
   const loader = new TextureLoader();
   const textures = await Promise.allSettled([
-    loader.loadAsync('/media/globe/earth-day.webp'),
-    loader.loadAsync('/media/globe/earth-night.webp'),
-    loader.loadAsync('/media/globe/earth-clouds.webp'),
+    loader.loadAsync(publicPath('/media/globe/earth-day.webp')),
+    loader.loadAsync(publicPath('/media/globe/earth-night.webp')),
+    loader.loadAsync(publicPath('/media/globe/earth-clouds.webp')),
   ]);
   if (textures[0].status !== 'fulfilled' || textures[1].status !== 'fulfilled' || textures[2].status !== 'fulfilled' || context.isContextLost()) {
     textures.forEach((texture) => { if (texture.status === 'fulfilled') texture.value.dispose(); });

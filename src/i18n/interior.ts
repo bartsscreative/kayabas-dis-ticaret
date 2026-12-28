@@ -34,10 +34,3 @@ export const logisticsModes = [
     description: ['Stok süresi, elleçleme ve sevk ihtiyacını birlikte ele alın.', 'Consider storage duration, handling and dispatch together.'],
   },
 ] satisfies { label: Translation; description: Translation }[];
-
-export const services = [
-  { id: 'industrial', label: ['Endüstriyel tedarik', 'Industrial sourcing'] },
-  { id: 'trade', label: ['İthalat veya ihracat', 'Import or export'] },
-  { id: 'logistics', label: ['Tedarik ve lojistik', 'Supply and logistics'] },
-  { id: 'other', label: ['Diğer ticari talepler', 'Other commercial requests'] },
-] as const satisfies readonly { id: string; label: Translation }[];

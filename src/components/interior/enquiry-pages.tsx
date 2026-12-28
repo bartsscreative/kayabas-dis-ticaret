@@ -3,7 +3,7 @@ import { SiteLink } from '@/components/site-link';
 import { headings, local, type Translation } from '@/i18n/interior';
 import type { Locale } from '@/i18n/locales';
 import { messages } from '@/i18n/messages';
-import { approvedContact } from './approved-content';
+import { company, companyNames } from '@/data/company';
 import { EnquiryForm } from './enquiry-form';
 import { InteriorHero, InteriorLink } from './primitives';
 
@@ -34,7 +34,7 @@ export function PartnershipPage({ locale }: { locale: Locale }) {
 export function ContactPage({ locale }: { locale: Locale }) {
   const t = (copy: Translation) => local(locale, copy);
   const nav = messages[locale].pages;
-  const location = approvedContact;
+  const location = company.contact;
   const contactInfo = Boolean(location.address || location.phone || location.email);
   return (
     <>
@@ -46,7 +46,7 @@ export function ContactPage({ locale }: { locale: Locale }) {
       <section className="shell inner-section enquiry-layout contact-workbench" id="mesaj">
         <aside className="contact-info">
           <p className="inner-eyebrow">{t(['Kurumsal iletişim', 'Corporate contact'])}</p>
-          <h2>{t(['Kayabaş Makina Dış Ticaret', 'Kayabaş Makina Foreign Trade'])}</h2>
+          <h2>{t(companyNames)}</h2>
           {contactInfo ? <address>
             {location.address && <p>{t(location.address)}</p>}
             {location.phone && <p>{location.phone}</p>}

@@ -1,5 +1,12 @@
 # Sürüm geçmişi
 
+## 1.5.0 — Functional Experience
+
+- Dört adımlı TR/EN teklif formu, katalogdan ürün seçimi, doğrulama ve indirilebilir PDF özeti.
+- İletişim ve kategoriye göre iş ortaklığı formları. Sunucuda doğrulama, honeypot, istek sınırlama ve TLS üzerinden SMTP.
+- Şirket, iletişim, ürün, medya ve doküman verileri için merkezi kayıtlar.
+- GitHub Pages ve dosya tabanlı hosting için form gönderimi kapalı statik demo çıktısı.
+
 ## 1.4.0 — Complete Inner Page Experience
 
 - Mevcut 20 TR/EN iç sayfa için özgün kompozisyonlar, ortak gezinme, altbilgi ve azaltılmış hareket desteği.

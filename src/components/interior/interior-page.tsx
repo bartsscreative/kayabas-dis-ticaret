@@ -1,6 +1,6 @@
 import type { Locale } from '@/i18n/locales';
 import type { PageId } from '@/i18n/routes';
-import { approvedProducts } from './approved-content';
+import { products } from '@/data/portfolio';
 import { CompanyPage, SectorsPage, TradePage } from './editorial-pages';
 import { ContactPage, PartnershipPage } from './enquiry-pages';
 import { LogisticsPage, NetworkPage } from './experience-pages';
@@ -20,7 +20,7 @@ const pages = {
   partnership: PartnershipPage,
   media: MediaPage,
   contact: ContactPage,
-  quote: ({ locale }: { locale: Locale }) => <QuoteWizard locale={locale} products={approvedProducts} />,
+  quote: ({ locale }: { locale: Locale }) => <QuoteWizard locale={locale} products={products} />,
 } satisfies Record<InnerPage, (props: { locale: Locale }) => React.ReactNode>;
 
 export function InteriorPage({ locale, page }: { locale: Locale; page: InnerPage }) {

@@ -1,4 +1,5 @@
-import { siteName } from '@/config/site';
+import { company, companyNames } from '@/data/company';
+import { local } from '@/i18n/interior';
 import { languageNames, locales, type Locale } from '@/i18n/locales';
 import { messages } from '@/i18n/messages';
 import { pageIds, pagePath, type PageId } from '@/i18n/routes';
@@ -14,9 +15,9 @@ const footerGroups = [
 
 function Wordmark({ locale }: { locale: Locale }) {
   return (
-    <SiteLink className="wordmark" href={pagePath(locale, 'home')} aria-label={siteName}>
-      <span>KAYABAŞ MAKİNA</span>
-      <small>{locale === 'tr' ? 'DIŞ TİCARET' : 'FOREIGN TRADE'}</small>
+    <SiteLink className="wordmark" href={pagePath(locale, 'home')} aria-label={local(locale, companyNames)}>
+      <span>{company.brand.toLocaleUpperCase('tr')}</span>
+      <small>{local(locale, company.division).toLocaleUpperCase(locale)}</small>
     </SiteLink>
   );
 }
@@ -79,6 +80,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
           <div className="footer-brand">
             <Wordmark locale={locale} />
             <p>{locale === 'tr' ? 'Sınırların Ötesinde.' : 'Beyond Borders.'}</p>
+            {company.social.length > 0 && <ul>{company.social.map(({name, href}) => <li key={href}><SiteLink href={href}>{name}</SiteLink></li>)}</ul>}
           </div>
           {footerGroups.map((group, index) => (
             <nav key={labels[index]} aria-label={labels[index]}>
@@ -88,7 +90,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
           ))}
         </div>
         <div className="footer-base">
-          <small>© {siteName}</small>
+          <small>© {local(locale, companyNames)}</small>
           <a className="footer-top" href="#site-top">{locale === 'tr' ? 'Sayfa başına dön' : 'Back to top'} <Icon name="up" /></a>
         </div>
       </div>

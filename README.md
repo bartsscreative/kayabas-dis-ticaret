@@ -1,6 +1,6 @@
 # Kayabaş Makina Dış Ticaret
 
-Bağımsız kurumsal B2B web sitesi projesi. V1.4, V1.3 ana sayfası ile birlikte Türkçe ve İngilizce 10 iç sayfa tasarımı sunar.
+Bağımsız kurumsal B2B web sitesi projesi. V1.5, mevcut Türkçe ve İngilizce arayüzlere doğrulamalı formlar, teklif PDF çıktısı ve statik demo desteği ekler.
 
 ## Yerel geliştirme
 
@@ -16,10 +16,10 @@ Geliştirme adresi `http://localhost:3000` üzerindeki `/` yolu, varsayılan Tü
 ```sh
 pnpm typecheck
 pnpm build
-pnpm start --hostname 127.0.0.1 --port 3104
+pnpm start --hostname 127.0.0.1 --port 3105
 ```
 
-Üretim önizlemesi yerelde `http://127.0.0.1:3104/tr` ve `http://127.0.0.1:3104/en` adreslerinde çalışır.
+Üretim önizlemesi yerelde `http://127.0.0.1:3105/tr` ve `http://127.0.0.1:3105/en` adreslerinde çalışır.
 
 ## Klasör yapısı
 
@@ -31,7 +31,9 @@ pnpm start --hostname 127.0.0.1 --port 3104
 | `src/i18n/` | Dil ayarları, yerelleştirilmiş adresler ve tip kontrollü metinler |
 | `src/components/` | Ortak üst menü, dil seçici, altbilgi ve bağlantılar |
 | `src/components/home/` | Ana sayfa sahneleri, GSAP ve Lenis akışı, Three.js dünya küresi |
-| `src/components/interior/` | İç sayfalar, onaylı içerik veri yapıları, formlar ve kaydırma hareketleri |
+| `src/components/interior/` | İç sayfalar, formlar ve kaydırma hareketleri |
+| `src/data/` | Merkezi firma, iletişim, sosyal medya, ürün, yayın ve doküman verileri |
+| `src/app/api/enquiries/`, `src/lib/server/` | Sunucuda form doğrulama ve SMTP teslimi |
 | `src/app/globals.css`, `public/fonts/` | Tasarım değişkenleri, tipografi ve yerel WOFF2 fontları |
 | `public/media/` | WebP ve AVIF sahne görselleri, WebGL dokuları |
 | `src/config/`, `src/lib/seo.ts` | Site adresi, dizine ekleme ayarı ve sayfa metaverileri |
@@ -45,7 +47,21 @@ Sayfa kimlikleri ve iki dildeki adresler `src/i18n/routes.ts` dosyasında tanım
 
 GEO ve yapılandırılmış veri çalışması, doğrulanmış firma bilgileri ve onaylı çok dilli içerik hazır olduğunda yapılacaktır. Lighthouse 90+ performans hedefi, yayın öncesi ölçümler için geçerlidir.
 
-Onaylı ürün, haber, doküman ve iletişim verileri `src/components/interior/approved-content.ts` üzerinden eklenir. İletişim ve iş ortaklığı formları tarayıcıda taslak önizlemesi sunar. Dört adımlı teklif taslağı `sessionStorage` ile aynı sekmede tutulur. Sunucuya veri iletimi ve e-posta zinciri V1.5 kapsamındadır.
+Onaylı firma ve iletişim bilgileri `src/data/company.ts`, ürün ve ürün katalogları `src/data/portfolio.ts`, haber ve kurumsal dokümanlar `src/data/publications.ts` üzerinden eklenir. İçerikler tip kontrollüdür ve ileride aynı veri sözleşmelerini kullanan bir CMS bağlanabilir.
+
+## Formlar ve SMTP
+
+Dört adımlı teklif taslağı `sessionStorage` ile aynı sekmede tutulur. PDF ve pano özeti tarayıcıda üretilir. Sunuculu önizleme varsayılan olarak `FORM_DELIVERY=test` kullanır. Bu modda sunucu formu doğrular ve arayüz e-posta gönderilmediğini bildirir. `FORM_DELIVERY=live`, eksiksiz ve onaylı `SMTP_HOST`, `SMTP_PORT`, `SMTP_TLS`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM` ve `SMTP_TO` değerleriyle etkinleştirilir. `SMTP_TLS=implicit` örtük TLS, `SMTP_TLS=starttls` zorunlu STARTTLS kullanır. `SMTP_FROM` doğrulanmış göndereni, `SMTP_TO` kurumun talep posta kutusunu belirtir.
+
+Gizli SMTP bilgileri yerelde `.env.local` dosyasından veya hosting ortamının gizli ayarlarından sağlanır. Ters vekil arkasında `FORM_ORIGIN` ile sitenin görünen HTTPS kök adresini belirtin. Uç nokta aynı kaynak denetimi, honeypot, istek boyutu sınırı ve işlem başına istek sınırlaması uygular. Çok örnekli dağıtımda ortak hız sınırını ters vekilde veya hizmetin giriş katmanında tanımlayın.
+
+## Statik demo ve hosting seçenekleri
+
+- **GitHub Pages proje demosu** için `SITE_BASE_PATH` değerini `/depo-adi` biçiminde ayarlayıp `pnpm export:demo` çalıştırın. Derleme `out/` klasörünü ve GitHub Pages’in `_next` varlıklarını servis etmesi için `.nojekyll` dosyasını üretir. Müşteri demosu için bu klasörün içeriği Pages artefaktı olarak kullanılabilir. Özel alan adının kökünde `SITE_BASE_PATH` boş bırakılır.
+- **FTP veya dosya tabanlı hosting** için aynı `out/` çıktısı hedef dizine uygun `SITE_BASE_PATH` ile oluşturulur. Statik sunucunun dizinlerde `index.html` servis etmesi gerekir. FTP erişimi şifreli FTPS veya SFTP desteğiyle kullanılabilir. Statik demo form verisi iletmez ve test modu bilgisi her formda görünür.
+- **Gerçek form teslimi** için Node.js destekleyen bir hosting ortamında `pnpm build` ve `pnpm start` kullanılır. Gönderim, SMTP ayarlarıyla çalışır. GitHub Pages veya yalnızca dosya sunan FTP hostingi bu sunucu uç noktasını çalıştırmaz.
+
+Statik demo her zaman `noindex` olarak derlenir. Node.js önizlemesi de varsayılan olarak dizine kapalıdır. Bu sürümde herhangi bir dağıtım yapılmadı.
 
 ## Görsel ve etkileşim kaynakları
 

@@ -2,14 +2,17 @@
 
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Icon } from '@/components/icons';
-import { headings, local, services, type Translation } from '@/i18n/interior';
+import { staticDemo } from '@/config/public-path';
+import { companyNames } from '@/data/company';
+import type { Product } from '@/data/portfolio';
+import { headings, local, type Translation } from '@/i18n/interior';
 import type { Locale } from '@/i18n/locales';
 import { messages } from '@/i18n/messages';
-import type { Product } from './approved-content';
+import { cleanValues, fieldLength, formLabels, normalizePhone, prefillQuoteProduct, quoteFields, requestTypes, validateForm, type FieldErrors, type Values } from '@/lib/form-data';
+import { submitEnquiry, type Submission } from '@/lib/submit-enquiry';
+import { Field, FormMode, FormResult, Honeypot } from './form-controls';
 
-const draftKey = 'kayabas:quote-draft:1';
-const empty = { company: '', person: '', email: '', market: '', service: '', product: '', quantity: '', delivery: '', notes: '' };
-type Draft = typeof empty;
+const draftKey = 'kayabas:quote-draft:2';
 const labels = [
   ['Firma ve yetkili', 'Company and contact'],
   ['Ürün veya hizmet', 'Product or service'],
@@ -17,71 +20,154 @@ const labels = [
   ['Talep özeti', 'Request summary'],
 ] as const;
 
-function readDraft(): { draft: Draft; step: number } {
+function readDraft(products: readonly Product[]): { draft: Values; step: number } {
   try {
-    const stored = JSON.parse(sessionStorage.getItem(draftKey) ?? 'null');
-    if (stored && typeof stored === 'object') {
-      const draft = { ...empty };
-      for (const field of Object.keys(empty) as (keyof Draft)[]) {
-        if (typeof stored.draft?.[field] === 'string') draft[field] = stored.draft[field].slice(0, 1600);
-      }
-      return { draft, step: Number.isInteger(stored.step) && stored.step >= 0 && stored.step < labels.length ? stored.step : 0 };
-    }
-  } catch {}
-  return { draft: { ...empty }, step: 0 };
+    const current = sessionStorage.getItem(draftKey);
+    const saved = JSON.parse(current ?? sessionStorage.getItem('kayabas:quote-draft:1') ?? 'null');
+    if (!saved?.draft || typeof saved.draft !== 'object') return { draft: {}, step: 0 };
+    const old = saved.draft;
+    const draft = cleanValues('quote', current ? old : {
+      ...old, deliveryCountry: old.market, productId: old.product,
+      requestType: old.service === 'industrial' ? 'sourcing' : old.service === 'logistics' ? 'logistics' : '',
+    });
+    if (!products.some(({ id }) => id === draft.productId)) delete draft.productId;
+    const step = Number.isInteger(saved.step) ? Math.max(0, Math.min(3, saved.step)) : 0;
+    return { draft, step };
+  } catch { return { draft: {}, step: 0 }; }
+}
+
+function persist(draft: Values, step: number) {
+  try { sessionStorage.setItem(draftKey, JSON.stringify({ draft, step })); } catch {}
 }
 
 export function QuoteWizard({ locale, products }: { locale: Locale; products: readonly Product[] }) {
   const t = (copy: Translation) => local(locale, copy);
-  const [draft, setDraft] = useState<Draft>(empty);
+  const [draft, setDraft] = useState<Values>({});
   const [step, setStep] = useState(0);
   const [loaded, setLoaded] = useState(false);
+  const [errors, setErrors] = useState<FieldErrors>({});
+  const [website, setWebsite] = useState('');
+  const [result, setResult] = useState<Submission | null>(null);
+  const [pending, setPending] = useState(false);
+  const [exportNote, setExportNote] = useState('');
+  const [exporting, setExporting] = useState(false);
   const stepHeading = useRef<HTMLHeadingElement>(null);
+  const ids = products.map(({ id }) => id);
 
   useEffect(() => {
-    const saved = readDraft();
     const productId = new URLSearchParams(window.location.search).get('product');
-    if (productId && products.some(({ id }) => id === productId)) {
-      saved.draft.product = productId;
-      saved.draft.service = '';
-      saved.step = Math.min(1, saved.step);
-      try { sessionStorage.setItem(draftKey, JSON.stringify(saved)); } catch {}
-    }
+    const productIds = products.map(({ id }) => id);
+    const saved = prefillQuoteProduct(readDraft(products), productId, productIds);
+    const incomplete = quoteFields.findIndex((fields) => Object.keys(validateForm('quote', saved.draft, productIds, fields)).length);
+    if (incomplete >= 0) saved.step = Math.min(saved.step, incomplete);
     setDraft(saved.draft);
     setStep(saved.step);
+    persist(saved.draft, saved.step);
     setLoaded(true);
   }, [products]);
 
-  function save(next: Draft, target: number) {
-    setDraft(next);
-    setStep(target);
-    try { sessionStorage.setItem(draftKey, JSON.stringify({ draft: next, step: target })); } catch {}
-  }
-
-  function update(field: keyof Draft, value: string) {
+  function update(field: keyof Values, value: string) {
     const next = { ...draft, [field]: value };
-    if (value && field === 'service') next.product = '';
-    if (value && field === 'product') next.service = '';
-    save(next, step);
+    setDraft(next);
+    setErrors((previous) => ({ ...previous, [field]: undefined }));
+    setExportNote('');
+    setResult(null);
+    persist(next, step);
   }
 
   function move(target: number) {
-    save(draft, target);
+    setStep(target);
+    setErrors({});
+    persist(draft, target);
     requestAnimationFrame(() => stepHeading.current?.focus({ preventScroll: true }));
   }
 
-  function next(event: FormEvent<HTMLFormElement>) {
+  async function proceed(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (loaded && step < labels.length - 1) move(step + 1);
+    if (!loaded || pending || (step === 3 && result?.status === 'sent')) return;
+    const cleaned = cleanValues('quote', draft);
+    const invalid = validateForm('quote', cleaned, ids, quoteFields[step]);
+    setErrors(invalid);
+    if (Object.keys(invalid).length) return;
+    if (step < 3) { move(step + 1); return; }
+    setPending(true);
+    const response = await submitEnquiry('quote', locale, cleaned, website);
+    setPending(false);
+    setResult(response);
+    if (response.status === 'invalid') {
+      const target = quoteFields.findIndex((fields) => fields.some((field) => response.errors[field]));
+      if (target >= 0) { move(target); setErrors(response.errors); }
+    }
   }
 
-  const selected = products.find(({ id }) => id === draft.product)?.name ?? services.find(({ id }) => id === draft.service)?.label;
-  const info: readonly [Translation, string][] = [
-    [['Firma', 'Company'], draft.company], [['Yetkili', 'Contact person'], draft.person], [['E-posta', 'Email'], draft.email],
-    [['Pazar / teslim ülkesi', 'Market / destination'], draft.market], [['Ürün veya hizmet', 'Product or service'], selected ? t(selected) : ''],
-    [['Miktar', 'Quantity'], draft.quantity], [['Beklenen teslim tarihi', 'Requested delivery date'], draft.delivery],
-    [['Talep detayları', 'Request details'], draft.notes],
-  ];
+  const product = products.find(({ id }) => id === draft.productId);
+  const service = Object.entries(requestTypes).find(([id]) => id === draft.requestType)?.[1];
+  const rows: [string, string][] = [];
+  for (const field of quoteFields.flat()) {
+    if (field === 'productName' && product) continue;
+    const value = draft[field]?.trim();
+    if (!value) continue;
+    const details = field === 'productId' && product ? t(product.name) :
+      field === 'requestType' && service ? t(service) : field === 'phone' ? normalizePhone(value) : value;
+    rows.push([t(formLabels[field]), details]);
+  }
+  const summaryTitle = t(['Teklif talebi özeti', 'Quote request summary']);
+  const summaryStatus = result?.status === 'sent'
+    ? t(['E-posta sunucusuna iletildi.', 'Accepted by the mail server.'])
+    : t(['Talep taslağı. Bu belge bir ticari teklif değildir.', 'Request draft. This document is not a commercial offer.']);
+
+  async function copySummary() {
+    const text = [t(companyNames), summaryTitle, summaryStatus, '', ...rows.map(([label,value]) => label + ': ' + value)].join('\n');
+    try {
+      if (navigator.clipboard) await navigator.clipboard.writeText(text);
+      else {
+        const previous = document.activeElement;
+        const selection = document.createElement('textarea');
+        selection.value = text;
+        selection.readOnly = true;
+        selection.style.position = 'fixed';
+        selection.style.inset = '0 auto auto -9999px';
+        document.body.append(selection);
+        try {
+          selection.select();
+          if (!document.execCommand('copy')) throw new Error('Clipboard access is unavailable.');
+        } finally {
+          selection.remove();
+          if (previous instanceof HTMLElement) previous.focus();
+        }
+      }
+      setExportNote(t(['Özet panoya kopyalandı.', 'Summary copied to the clipboard.']));
+    } catch {
+      setExportNote(t(['Pano erişimi kullanılamıyor. Özeti ekrandan seçip kopyalayabilirsiniz.', 'Clipboard access is unavailable. You can select and copy the summary on screen.']));
+    }
+  }
+
+  async function downloadPdf() {
+    setExporting(true);
+    try {
+      const { createQuotePdf } = await import('@/lib/quote-pdf');
+      const pdf = await createQuotePdf(t(companyNames), summaryTitle, summaryStatus, rows);
+      const blob = new Blob([Uint8Array.from(pdf)], { type: 'application/pdf' });
+      const href = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = href;
+      link.download = locale === 'tr' ? 'kayabas-teklif-ozeti.pdf' : 'kayabas-quote-summary.pdf';
+      link.click();
+      window.setTimeout(() => URL.revokeObjectURL(href), 10000);
+      setExportNote(t(['PDF hazırlandı.', 'The PDF was generated.']));
+    } catch {
+      setExportNote(t(['PDF hazırlanamadı. Özeti kopyalayabilirsiniz.', 'The PDF could not be generated. You can copy the summary instead.']));
+    } finally { setExporting(false); }
+  }
+
+  function input(field: keyof Values, type = 'text', autoComplete?: string) {
+    return <Field locale={locale} field={field} errors={errors} control={(props) => (
+      <input {...props} type={type} autoComplete={autoComplete} maxLength={fieldLength(field)}
+        placeholder={field === 'phone' ? '+90 555 555 55 55' : undefined}
+        value={draft[field] ?? ''} onChange={(event) => update(field, event.target.value)} />
+    )} />;
+  }
+
   return (
     <div className="shell quote-layout">
       <div className="quote-intro">
@@ -89,6 +175,7 @@ export function QuoteWizard({ locale, products }: { locale: Locale; products: re
         <h1>{t(headings.quote)}</h1>
         <p className="inner-intro">{t(['Firma bilgilerinizi ve ticari ihtiyacınızı dört adımda bir teklif taslağına dönüştürün.', 'Build a quote draft in four steps by describing your company and commercial requirements.'])}</p>
         <p className="quote-privacy">{t(['Taslağınız bu tarayıcı sekmesinde tutulur ve dil değişiminde korunur.', 'Your draft stays in this browser tab and is kept when changing languages.'])}</p>
+        {staticDemo && <FormMode locale={locale} />}
       </div>
       <div className="quote-workbench">
         <ol className="quote-steps" aria-label={t(['Teklif adımları', 'Quote steps'])}>
@@ -96,45 +183,54 @@ export function QuoteWizard({ locale, products }: { locale: Locale; products: re
         </ol>
         <progress className="quote-progress" max={4} value={step+1} aria-label={t(['Teklif taslağında ilerleme', 'Quote draft progress'])} />
         <h2 ref={stepHeading} tabIndex={-1}>{t(labels[step])}</h2>
-        <form className="inner-form quote-form" onSubmit={next}>
+        <form className="inner-form quote-form" noValidate onSubmit={proceed} aria-busy={!loaded || pending}>
+          <Honeypot onChange={setWebsite} />
           {step === 0 && <>
-            <label>{t(['Firma adı', 'Company name'])}<input autoComplete="organization" required pattern=".*\S.*" maxLength={120} value={draft.company} onChange={(event) => update('company',event.target.value)} /></label>
-            <label>{t(['Yetkili adı ve soyadı', 'Contact name'])}<input autoComplete="name" required pattern=".*\S.*" maxLength={100} value={draft.person} onChange={(event) => update('person',event.target.value)} /></label>
-            <label>{t(['Kurumsal e-posta', 'Work email'])}<input type="email" autoComplete="email" required maxLength={180} value={draft.email} onChange={(event) => update('email',event.target.value)} /></label>
-            <label>{t(['Pazar / teslim ülkesi', 'Market / destination'])}<input autoComplete="country-name" maxLength={100} value={draft.market} onChange={(event) => update('market',event.target.value)} /></label>
+            {input('company', 'text', 'organization')}
+            {input('person', 'text', 'name')}
+            {input('country', 'text', 'country-name')}
+            <div className="form-row">
+              {input('phone', 'tel', 'tel')}{input('email', 'email', 'email')}
+            </div>
           </>}
           {step === 1 && <>
-            <label>{t(['Hizmet alanı', 'Service area'])}<select required={!draft.product} value={draft.service} onChange={(event) => update('service',event.target.value)}>
-              <option value="">{t(['Seçiniz', 'Choose an option'])}</option>
-              {services.map(({id,label}) => <option key={id} value={id}>{t(label)}</option>)}
-            </select></label>
-            {products.length ? <label>{t(['Katalog ürünü', 'Catalogue product'])}<select value={draft.product} onChange={(event) => update('product',event.target.value)} required={!draft.service}>
-              <option value="">{t(['Seçiniz', 'Choose an option'])}</option>
-              {products.map(({id,name}) => <option key={id} value={id}>{t(name)}</option>)}
-            </select></label> : <p className="form-note">{t(['Onaylı katalog ürünleri yayımlandığında ürün seçimi burada açılacak. İhtiyacınızı bir hizmet alanı seçerek tarif edebilirsiniz.', 'Product selection will open here once approved catalogue entries are published. Choose a service area to describe your requirements.'])}</p>}
+            <Field locale={locale} field="requestType" errors={errors} control={(props) => (
+              <select {...props} value={draft.requestType ?? ''} onChange={(event) => update('requestType', event.target.value)}>
+                <option value="">{t(['Seçiniz', 'Choose an option'])}</option>
+                {Object.entries(requestTypes).map(([id,label]) => <option key={id} value={id}>{t(label)}</option>)}
+              </select>
+            )} />
+            {products.length ? <Field locale={locale} field="productId" errors={errors} control={(props) => (
+              <select {...props} value={draft.productId ?? ''} onChange={(event) => update('productId', event.target.value)}>
+                <option value="">{t(['Seçiniz', 'Choose an option'])}</option>
+                {products.map(({id,name}) => <option key={id} value={id}>{t(name)}</option>)}
+              </select>
+            )} /> : <p className="form-note">{t(['Katalog verileri onaylanana kadar ürün adını sonraki adımda yazabilirsiniz.', 'You can enter a product name on the next step while the catalogue awaits approval.'])}</p>}
           </>}
           {step === 2 && <>
-            <div className="form-row">
-              <label>{t(['Miktar ve birim', 'Quantity and unit'])}<input maxLength={100} value={draft.quantity} onChange={(event) => update('quantity',event.target.value)} /></label>
-              <label>{t(['Beklenen teslim tarihi', 'Requested delivery date'])}<input type="date" value={draft.delivery} onChange={(event) => update('delivery',event.target.value)} /></label>
-            </div>
-            <label>{t(['Talep detayları', 'Request details'])}<textarea required rows={6} maxLength={1600} value={draft.notes} onChange={(event) => {
-              const input = event.currentTarget;
-              const value = input.value;
-              input.setCustomValidity(value && !value.trim() ? t(['Talep detaylarını yazın.', 'Enter the request details.']) : '');
-              update('notes', value);
-            }} /></label>
+            {!product && input('productName')}
+            <div className="form-row">{input('quantity')}{input('deliveryCountry')}</div>
+            {input('delivery', 'date')}
+            <Field locale={locale} field="notes" errors={errors} control={(props) => (
+              <textarea {...props} rows={6} maxLength={fieldLength('notes')} value={draft.notes ?? ''} onChange={(event) => update('notes', event.target.value)} />
+            )} />
           </>}
           {step === 3 && <>
-            <dl className="quote-summary">
-              {info.filter(([,value]) => value).map(([label,value]) => <div key={label[0]}><dt>{t(label)}</dt><dd>{value}</dd></div>)}
-            </dl>
-            <p className="form-note">{t(['Teklif taslağınız hazır. Gönderim bu sürümde kapalıdır.', 'Your quote draft is ready. Submission is disabled in this version.'])}</p>
+            <dl className="quote-summary">{rows.map(([label,value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+            <FormMode locale={locale} />
+            <div className="inner-actions quote-actions">
+              <button type="button" className="outline-link" disabled={exporting} onClick={() => void downloadPdf()}>{t(['PDF indir', 'Download PDF'])}<Icon name="down" /></button>
+              <button type="button" className="outline-link" onClick={() => void copySummary()}>{t(['Özeti kopyala', 'Copy summary'])}</button>
+            </div>
+            {exportNote && <p className="form-note" role="status">{exportNote}</p>}
           </>}
           <div className="inner-actions quote-actions">
-            {step > 0 && <button type="button" className="outline-link" onClick={() => move(step-1)}><Icon name="left" />{t(['Geri', 'Back'])}</button>}
-            {step < 3 && <button type="submit" className="outline-link outline-link--gold" disabled={!loaded}>{step === 2 ? t(['Özeti görün', 'Review summary']) : t(['Devam', 'Continue'])}<Icon name="arrow" /></button>}
+            {step > 0 && <button type="button" className="outline-link" disabled={pending} onClick={() => move(step-1)}><Icon name="left" />{t(['Geri', 'Back'])}</button>}
+            <button type="submit" className="outline-link outline-link--gold" disabled={!loaded || pending || (step === 3 && result?.status === 'sent')}>
+              {t(step === 3 ? pending ? ['İşleniyor…', 'Processing…'] : ['Talebi gönder', 'Submit request'] : step === 2 ? ['Özeti görün', 'Review summary'] : ['Devam', 'Continue'])}<Icon name="arrow" />
+            </button>
           </div>
+          <FormResult locale={locale} result={result} />
         </form>
       </div>
     </div>
