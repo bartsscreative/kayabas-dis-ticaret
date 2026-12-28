@@ -69,6 +69,12 @@ export function SiteFooter({ locale }: { locale: Locale }) {
   return (
     <footer className="site-footer">
       <div className="shell">
+        <div className="footer-call">
+          <h2>{locale === 'tr' ? 'Dış ticareti birlikte planlayalım.' : 'Let’s plan your next trade project.'}</h2>
+          <SiteLink className="outline-link outline-link--gold" href={pagePath(locale, 'contact')}>
+            {locale === 'tr' ? 'İletişime geçin' : 'Get in touch'} <Icon name="arrow" />
+          </SiteLink>
+        </div>
         <div className="footer-main">
           <div className="footer-brand">
             <Wordmark locale={locale} />
@@ -83,7 +89,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
         </div>
         <div className="footer-base">
           <small>© {siteName}</small>
-          <a href="#site-top">{locale === 'tr' ? 'Yukarı dön' : 'Back to top'} <Icon name="up" /></a>
+          <a className="footer-top" href="#site-top">{locale === 'tr' ? 'Sayfa başına dön' : 'Back to top'} <Icon name="up" /></a>
         </div>
       </div>
     </footer>

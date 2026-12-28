@@ -57,8 +57,11 @@ export function HomePage({ locale }: { locale: Locale }) {
     <main id="content" className="home" tabIndex={-1}>
       <section className="hero" aria-labelledby="hero-heading" data-scene data-hero>
         <div className="scene-media">
-          <div className="scene-camera" data-camera><ScenePicture image={sceneImages.hero} priority /></div>
+          <div className="scene-camera" data-camera>
+            <div className="hero-plane" data-hero-plane><ScenePicture image={sceneImages.hero} priority /></div>
+          </div>
         </div>
+        <div className="hero-light" data-hero-light aria-hidden="true" />
         <div className="hero-dissolve" data-hero-dissolve aria-hidden="true" />
         <div className="shell hero-inner">
           <div className="hero-copy" data-hero-copy>

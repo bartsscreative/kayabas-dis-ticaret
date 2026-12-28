@@ -1,6 +1,6 @@
 # Kayabaş Makina Dış Ticaret
 
-Bağımsız kurumsal B2B web sitesi projesi. V1.2, iki dilde yedi sahneli ana sayfanın kamera hareketlerini, dünya küresini, tam ekran menüyü ve lojistik akışını geliştirir. İç sayfalar V1.0 iskeletleriyle açılır.
+Bağımsız kurumsal B2B web sitesi projesi. V1.3, iki dilde yedi sahneli ana sayfanın kamera hareketlerini, sahne geçişlerini, dünya küresini, lojistik akışını ve altbilgiyi geliştirir. İç sayfalar V1.0 iskeletleriyle açılır.
 
 ## Yerel geliştirme
 
@@ -16,10 +16,10 @@ Geliştirme adresi `http://localhost:3000` üzerindeki `/` yolu, varsayılan Tü
 ```sh
 pnpm typecheck
 pnpm build
-pnpm start --hostname 127.0.0.1 --port 3102
+pnpm start --hostname 127.0.0.1 --port 3103
 ```
 
-Üretim önizlemesi yerelde `http://127.0.0.1:3102/tr` ve `http://127.0.0.1:3102/en` adreslerinde çalışır.
+Üretim önizlemesi yerelde `http://127.0.0.1:3103/tr` ve `http://127.0.0.1:3103/en` adreslerinde çalışır.
 
 ## Klasör yapısı
 
@@ -51,3 +51,4 @@ GEO ve yapılandırılmış veri çalışması, doğrulanmış firma bilgileri v
 - Dünya dokularında NASA Earth Observatory’nin Blue Marble Next Generation gündüz görüntüsü ve Black Marble 2016 gece görüntüsü kullanılır. Altın yaylar temsili rotalardır. [Blue Marble](https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/) · [Black Marble](https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/)
 - Küredeki bağımsız bulut katmanı NASA Goddard Space Flight Center, Reto Stöckli ve Robert Simmon’un Blue Marble bulut dokusunu kullanır. [NASA Blue Marble](https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/)
 - Dünya küresinin WebGL modülü sahneye yaklaşınca yüklenir. WebGL2 kullanılamazsa kaynak dünya görseli gösterilir. Lojistik sahneleri geniş ekranda sabitlenir ve kaydırmayla yatay ilerler. Küçük ekranda ve azaltılmış hareket tercihinde sayfa doğal dikey akışı kullanır.
+- Azaltılmış hareket tercihinde fareye bağlı hareket ve kaydırmalı sahne örtüşmesi devre dışıdır. Orijinal logo sağlanana kadar ortak gezinmede firma adı ve tarayıcı sekmesinde geçici bir K simgesi kullanılır.

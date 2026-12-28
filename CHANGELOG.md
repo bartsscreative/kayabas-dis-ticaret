@@ -1,5 +1,12 @@
 # Sürüm geçmişi
 
+## 1.3.0 — Creative Refinement & Premium Experience
+
+- Gemi ile dünya sahnesi arasında örtüşen geçiş, fareye duyarlı kamera katmanı ve kaydırmaya bağlı ışık.
+- Daha koyu okyanuslar, belirgin gece ışıkları, atmosferik saçılım ve temsili rota ışık izleri.
+- Kademeli lojistik vurgusu, daha görünür ilerleme göstergesi ve klavye odak durumları.
+- Genişletilmiş altbilgi, sayfa başına dönüş ve geçici metin tabanlı sekme simgesi.
+
 ## 1.2.0 — Advanced Cinematic Experience
 
 - Kamera hareketi ve maskeli başlıklarla tam ekran açılış, kademeli sahne geçişleri ve masaüstünde kaydırmaya bağlı sabitleme.

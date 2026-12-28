@@ -52,14 +52,19 @@ const earthFragment = `
     vec3 normal = normalize(worldNormal);
     vec3 view = normalize(cameraPosition - worldPosition);
     float sunlight = dot(normal, sun);
-    float day = smoothstep(-0.16, 0.66, sunlight);
-    float edge = pow(1.0 - max(0.0, dot(normal, view)), 3.4);
+    float day = smoothstep(-0.15, 0.36, sunlight);
+    float edge = pow(1.0 - max(0.0, dot(normal, view)), 3.15);
     vec3 land = texture2D(dayMap, mapUv).rgb;
     vec3 city = texture2D(nightMap, mapUv).rgb;
-    float lights = max(0.0, max(city.r, city.g) - city.b * 0.46 - 0.025);
-    vec3 color = land * vec3(0.74, 0.90, 1.03) * mix(0.23, 0.93, day);
-    color += vec3(1.0, 0.66, 0.31) * pow(lights, 0.83) * mix(2.7, 0.09, day);
-    color += vec3(0.014, 0.044, 0.093) * (0.36 + edge * (0.65 + day));
+    float water = smoothstep(0.012, 0.075, land.b - max(land.r, land.g));
+    float lights = max(0.0, max(city.r, city.g) - city.b * 0.49 - 0.018);
+    vec3 ground = land * vec3(0.73, 0.89, 0.99);
+    vec3 ocean = land * vec3(0.22, 0.36, 0.57) + vec3(0.002, 0.006, 0.018);
+    vec3 color = mix(ground, ocean, water) * mix(0.16, 1.02, day);
+    color += vec3(1.0, 0.67, 0.31) * pow(lights, 0.77) * mix(3.8, 0.19, day);
+    float dusk = exp(-13.0 * abs(sunlight - 0.035));
+    color += vec3(0.016, 0.052, 0.12) * (0.12 + edge * (1.05 + day));
+    color += vec3(0.058, 0.033, 0.018) * dusk * edge;
     gl_FragColor = vec4(color, 1.0);
     #include <colorspace_fragment>
   }
@@ -72,9 +77,9 @@ const atmosphereFragment = `
   void main() {
     vec3 view = normalize(cameraPosition - worldPosition);
     vec3 normal = normalize(worldNormal);
-    float rim = pow(1.0 - abs(dot(normal, view)), 4.0);
-    float illuminated = smoothstep(-0.78, 0.65, dot(normal, sun));
-    gl_FragColor = vec4(0.08, 0.31, 0.78, rim * mix(0.11, 0.45, illuminated));
+    float rim = pow(1.0 - abs(dot(normal, view)), 4.2);
+    float illuminated = smoothstep(-0.52, 0.46, dot(normal, sun));
+    gl_FragColor = vec4(0.065, 0.31, 0.9, rim * mix(0.1, 0.60, illuminated));
     #include <colorspace_fragment>
   }
 `;
@@ -105,8 +110,9 @@ function makeRoutes() {
   // These end points illustrate the route layer and carry no business data.
   const examples = [[49, -12], [24, 83], [-8, 15]] as const;
 
-  const pulseGeometry = new SphereGeometry(0.009, 10, 6);
+  const pulseGeometry = new SphereGeometry(0.0105, 10, 6);
   const pulseMaterial = new MeshBasicMaterial({ color: 0xffdf92 });
+  const trailMaterial = new MeshBasicMaterial({ color: 0xf5b51b, transparent: true, opacity: 0.43, depthWrite: false, blending: AdditiveBlending });
   const lines = examples.map(([lat, lon], index) => {
     const arrival = worldPoint(lat, lon);
     const sideways = departure.clone().cross(arrival).normalize();
@@ -121,8 +127,10 @@ function makeRoutes() {
     const curve = new CatmullRomCurve3(points);
     const geometry = new BufferGeometry().setFromPoints(curve.getPoints(80));
     const pulse = new Mesh(pulseGeometry, pulseMaterial);
-    group.add(new Line(geometry, material), pulse);
-    return { geometry, curve, pulse };
+    const trail = new Mesh(pulseGeometry, trailMaterial);
+    trail.scale.setScalar(0.7);
+    group.add(new Line(geometry, material), pulse, trail);
+    return { geometry, curve, pulse, trail };
   });
 
   const markerGeometry = new SphereGeometry(0.018, 12, 8);
@@ -134,17 +142,21 @@ function makeRoutes() {
   return {
     group,
     draw(time: number, reducedMotion: boolean) {
-      lines.forEach(({ geometry, curve, pulse }, index) => {
+      lines.forEach(({ geometry, curve, pulse, trail }, index) => {
         const progress = reducedMotion ? 1 : Math.min(1, Math.max(0, (time - index * 195) / 1150));
         geometry.setDrawRange(0, Math.floor(81 * progress));
         pulse.visible = !reducedMotion && progress >= 1;
-        if (pulse.visible) curve.getPoint(((time + index * 550) % 2950) / 2950, pulse.position);
+        const wave = ((time + index * 600) % 3700) / 3700;
+        trail.visible = pulse.visible && wave > 0.04;
+        if (pulse.visible) curve.getPoint(wave, pulse.position);
+        if (trail.visible) curve.getPoint(wave - 0.038, trail.position);
       });
     },
     dispose() {
       lines.forEach(({ geometry }) => geometry.dispose());
       pulseGeometry.dispose();
       pulseMaterial.dispose();
+      trailMaterial.dispose();
       material.dispose();
       markerGeometry.dispose();
       markerMaterial.dispose();
@@ -176,7 +188,7 @@ export async function createGlobe(canvas: HTMLCanvasElement, onLost: () => void)
   const scene = new Scene();
   const camera = new PerspectiveCamera(38, 1, 0.1, 15);
   const geometry = new SphereGeometry(1, 80, 56);
-  const sun = { value: worldPoint(9, -61) };
+  const sun = { value: worldPoint(13, -73) };
   const earthMaterial = new ShaderMaterial({
     uniforms: { dayMap: { value: day }, nightMap: { value: night }, sun },
     vertexShader: sphereVertex,
@@ -205,7 +217,7 @@ export async function createGlobe(canvas: HTMLCanvasElement, onLost: () => void)
     blending: AdditiveBlending,
   });
   const rim = new Mesh(geometry, atmosphere);
-  rim.scale.setScalar(1.023);
+  rim.scale.setScalar(1.027);
   rim.renderOrder = 2;
   scene.add(rim);
   const routes = makeRoutes();

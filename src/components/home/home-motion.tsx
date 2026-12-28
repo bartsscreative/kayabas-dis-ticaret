@@ -3,6 +3,7 @@
 import { useEffect } from 'react';
 
 const cinematicLayout = '(min-width: 64rem) and (min-height: 39rem) and (pointer: fine)';
+const desktopPointer = '(hover: hover) and (pointer: fine)';
 
 export function HomeMotion() {
   useEffect(() => {
@@ -31,9 +32,11 @@ export function HomeMotion() {
       lenis.on('scroll', ScrollTrigger.update);
 
       const layout = gsap.matchMedia(root);
-      layout.add({ wide: cinematicLayout, all: 'all' }, (context) => {
+      layout.add({ wide: cinematicLayout, pointer: desktopPointer, all: 'all' }, (context) => {
         const wide = Boolean(context.conditions?.wide);
         const reset: (() => void)[] = [];
+        root.dataset.overlap = wide ? 'wide' : 'compact';
+        reset.push(() => { delete root.dataset.overlap; });
 
         root.querySelectorAll<HTMLElement>('[data-scene]').forEach((scene) => {
           const camera = scene.querySelector('[data-camera]');
@@ -44,26 +47,50 @@ export function HomeMotion() {
             const copy = scene.querySelector('[data-hero-copy]');
             const dissolve = scene.querySelector('[data-hero-dissolve]');
             const horizon = scene.querySelector('[data-hero-horizon]');
+            const plane = scene.querySelector('[data-hero-plane]');
+            const light = scene.querySelector('[data-hero-light]');
             const lines = scene.querySelectorAll('[data-title-line]');
             gsap.timeline({ defaults: { ease: 'power3.out' } })
-              .fromTo(lines, { yPercent: 106 }, { yPercent: 0, duration: 0.95, stagger: 0.12 })
-              .fromTo(reveals, { opacity: 0.22, y: 18 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.08 }, 0.15);
+              .fromTo(lines, { yPercent: 102 }, { yPercent: 0, duration: 1.12, stagger: 0.13 })
+              .fromTo(reveals, { opacity: 0.3, y: 14 }, { opacity: 1, y: 0, duration: 0.84, stagger: 0.1 }, 0.18);
+
+            if (context.conditions?.pointer && plane) {
+              gsap.set(plane, { scale: 1.025 });
+              const x = gsap.quickTo(plane, 'xPercent', { duration: 0.85, ease: 'power3.out' });
+              const y = gsap.quickTo(plane, 'yPercent', { duration: 0.85, ease: 'power3.out' });
+              const follow = (event: PointerEvent) => {
+                if (event.pointerType !== 'mouse') return;
+                const bounds = scene.getBoundingClientRect();
+                x(((event.clientX - bounds.left) / bounds.width - 0.5) * -1.65);
+                y(((event.clientY - bounds.top) / bounds.height - 0.5) * -1.2);
+              };
+              const center = () => { x(0); y(0); };
+              scene.addEventListener('pointermove', follow, { passive: true });
+              scene.addEventListener('pointerleave', center);
+              reset.push(() => {
+                scene.removeEventListener('pointermove', follow);
+                scene.removeEventListener('pointerleave', center);
+              });
+            }
 
             const hero = gsap.timeline({
               defaults: { ease: 'none' },
               scrollTrigger: {
                 trigger: scene, start: 'top top',
-                end: () => wide ? '+=' + Math.round(window.innerHeight * 0.92) : 'bottom 24%',
-                pin: wide, scrub: wide ? 0.7 : 0.34, invalidateOnRefresh: true,
+                end: () => wide ? '+=' + Math.round(window.innerHeight * 0.76) : 'bottom 25%',
+                pin: wide, scrub: wide ? 0.66 : 0.32, invalidateOnRefresh: true,
               },
             });
             if (camera) hero.to(camera, {
-              scale: wide ? 1.31 : 1.15, xPercent: wide ? -2.5 : -0.8, yPercent: wide ? 4 : 2,
-              rotation: wide ? -1.3 : 0, rotateX: wide ? 2.3 : 0, transformPerspective: 1100, duration: 1,
+              scale: wide ? 1.26 : 1.11, xPercent: wide ? -2.1 : -0.6, yPercent: wide ? 3 : 1.4,
+              duration: 1,
             }, 0);
-            if (copy) hero.to(copy, { yPercent: -21, autoAlpha: 0, duration: 0.49 }, 0.16);
-            if (horizon) hero.to(horizon, { y: 15, autoAlpha: 0, duration: 0.32 }, 0.36);
-            if (dissolve) hero.to(dissolve, { opacity: 1, duration: 0.47 }, 0.53);
+            if (copy) hero.to(copy, { yPercent: -17, autoAlpha: 0, duration: 0.55 }, 0.27);
+            if (horizon) hero.to(horizon, { y: 10, autoAlpha: 0, duration: 0.35 }, 0.28);
+            if (light) hero.fromTo(light, { xPercent: 5, yPercent: -5, opacity: 0.32 }, {
+              xPercent: -15, yPercent: 9, opacity: 0.59, duration: 0.55,
+            }, 0).to(light, { xPercent: -22, opacity: 0.12, duration: 0.45 }, 0.55);
+            if (dissolve) hero.to(dissolve, { opacity: 0.72, duration: 0.48 }, 0.52);
             return;
           }
 
@@ -82,8 +109,9 @@ export function HomeMotion() {
               globe.dataset.dolly = lens.distance.toFixed(3);
               globe.dispatchEvent(new Event('globe-dolly'));
             };
-            gsap.fromTo(globe, { y: wide ? 56 : 22, opacity: 0.64 }, {
-              y: 0, opacity: 1, ease: 'none', scrollTrigger: entry,
+            gsap.fromTo(globe, { y: wide ? 56 : 22, opacity: 0.68, clipPath: 'inset(10% 0% 0% 0%)' }, {
+              y: 0, opacity: 1, clipPath: 'inset(0%)', ease: 'none',
+              scrollTrigger: { ...entry, start: 'top 98%', end: 'top 55%' },
             });
             gsap.timeline({
               onUpdate: syncLens, defaults: { ease: 'none' },
@@ -142,8 +170,12 @@ export function HomeMotion() {
               if (number) number.textContent = String(active + 1).padStart(2, '0');
             }
             panels.forEach((panel, index) => {
-              const pan = gsap.utils.clamp(-2.4, 2.4, (step - index) * 3);
+              const offset = step - index;
+              const strength = 1 - Math.min(1, Math.abs(offset));
+              const pan = gsap.utils.clamp(-2.8, 2.8, offset * 3);
               panel.style.setProperty('--transport-pan', pan.toFixed(2) + '%');
+              panel.style.setProperty('--transport-emphasis', (0.46 + 0.54 * strength * (2 - strength)).toFixed(3));
+              panel.style.setProperty('--transport-depth', (1.025 + strength * 0.055).toFixed(3));
             });
           }
 
@@ -163,6 +195,8 @@ export function HomeMotion() {
             panels.forEach((panel) => {
               panel.removeAttribute('data-active');
               panel.style.removeProperty('--transport-pan');
+              panel.style.removeProperty('--transport-emphasis');
+              panel.style.removeProperty('--transport-depth');
             });
             if (number) number.textContent = '01';
             if (gauge) gauge.value = 1;
