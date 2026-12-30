@@ -70,7 +70,7 @@ export function EnquiryForm({ locale, kind }: { locale: Locale; kind: 'contact' 
         <textarea {...props} disabled={pending} rows={5} maxLength={fieldLength('notes')} value={values.notes ?? ''} onChange={(event) => update('notes', event.target.value)} />
       )} />
       <FormMode locale={locale} />
-      <button type="submit" disabled={pending || result?.status === 'sent'} className="outline-link outline-link--gold">
+      <button type="submit" disabled={pending || result?.status === 'sent'} className="outline-link outline-link--accent">
         {local(locale, pending ? ['İşleniyor…', 'Processing…'] : partnership ? ['Başvuruyu gönderin', 'Submit application'] : ['Mesajı gönderin', 'Send message'])}<Icon name="arrow" />
       </button>
       <FormResult locale={locale} result={result} />

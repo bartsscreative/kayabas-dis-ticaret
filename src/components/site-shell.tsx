@@ -1,3 +1,4 @@
+import { publicPath } from '@/config/public-path';
 import { company, companyNames } from '@/data/company';
 import { local } from '@/i18n/interior';
 import { languageNames, locales, type Locale } from '@/i18n/locales';
@@ -7,7 +8,7 @@ import { Icon } from './icons';
 import { SiteLink } from './site-link';
 import { SiteMenu } from './site-menu';
 
-const primaryPages = ['company', 'trade', 'network', 'logistics'] as const;
+const primaryPages = ['company', 'products', 'trade', 'network'] as const;
 const footerGroups = [
   ['sectors', 'products', 'trade', 'network', 'logistics'],
   ['company', 'partnership', 'media', 'contact', 'quote'],
@@ -15,14 +16,15 @@ const footerGroups = [
 
 function Wordmark({ locale }: { locale: Locale }) {
   return (
-    <SiteLink className="wordmark" href={pagePath(locale, 'home')} aria-label={local(locale, companyNames)}>
-      <span>{company.brand.toLocaleUpperCase('tr')}</span>
-      <small>{local(locale, company.division).toLocaleUpperCase(locale)}</small>
+    <SiteLink className="wordmark" href={pagePath(locale, 'home')}>
+      <img src={publicPath('/brand/kayabas-emblem.png')} width={34} height={34} alt="" />
+      <span className="wordmark-text"><span>{company.brand.toLocaleUpperCase('tr')}</span>
+      <small>{local(locale, company.division).toLocaleUpperCase(locale)}</small></span>
     </SiteLink>
   );
 }
 
-export function SiteHeader({ locale, page, overlay = page === 'home' }: { locale: Locale; page: PageId; overlay?: boolean }) {
+export function SiteHeader({ locale, page }: { locale: Locale; page: PageId }) {
   const copy = messages[locale];
   const links = (ids: readonly PageId[]) => ids.map((id) => (
     <li key={id}>
@@ -32,7 +34,7 @@ export function SiteHeader({ locale, page, overlay = page === 'home' }: { locale
   const languages = () => (
     <nav className="languages" aria-label={copy.language}>
       {locales.map((language) => (
-        <SiteLink key={language} href={pagePath(language, page)} lang={language} hrefLang={language} aria-label={languageNames[language]} aria-current={language === locale ? 'true' : undefined}>
+        <SiteLink key={language} href={pagePath(language, page)} lang={language} hrefLang={language} aria-label={language.toUpperCase() + ' · ' + languageNames[language]} aria-current={language === locale ? 'true' : undefined}>
           {language.toUpperCase()}
         </SiteLink>
       ))}
@@ -41,7 +43,7 @@ export function SiteHeader({ locale, page, overlay = page === 'home' }: { locale
   const menuLabel = locale === 'tr' ? 'Menü' : 'Menu';
 
   return (
-    <header className={overlay ? 'site-header site-header--overlay' : 'site-header'} id="site-top">
+    <header className="site-header" id="site-top">
       <a className="skip-link" href="#content">{copy.skipToContent}</a>
       <div className="shell header-inner">
         <Wordmark locale={locale} />
@@ -68,18 +70,18 @@ export function SiteFooter({ locale }: { locale: Locale }) {
   const copy = messages[locale];
   const labels = locale === 'tr' ? ['Ticaret', 'Kurumsal'] : ['Trade', 'Company'];
   return (
-    <footer className="site-footer">
+    <footer className="site-footer dark-surface">
       <div className="shell">
         <div className="footer-call">
           <h2>{locale === 'tr' ? 'Dış ticareti birlikte planlayalım.' : 'Let’s plan your next trade project.'}</h2>
-          <SiteLink className="outline-link outline-link--gold" href={pagePath(locale, 'contact')}>
+          <SiteLink className="outline-link outline-link--accent" href={pagePath(locale, 'contact')}>
             {locale === 'tr' ? 'İletişime geçin' : 'Get in touch'} <Icon name="arrow" />
           </SiteLink>
         </div>
         <div className="footer-main">
           <div className="footer-brand">
             <Wordmark locale={locale} />
-            <p>{locale === 'tr' ? 'Sınırların Ötesinde.' : 'Beyond Borders.'}</p>
+            <p>{locale === 'tr' ? 'Uluslararası ürün ticareti.' : 'International product trade.'}</p>
             {company.social.length > 0 && <ul>{company.social.map(({name, href}) => <li key={href}><SiteLink href={href}>{name}</SiteLink></li>)}</ul>}
           </div>
           {footerGroups.map((group, index) => (

@@ -1,17 +1,18 @@
 'use client';
 
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { publicPath } from '@/config/public-path';
 import type { GlobeCopy } from '@/i18n/home';
 import { Icon } from '../icons';
 import { SiteLink } from '../site-link';
 import type { GlobeController } from './globe-renderer';
 
-export function GlobePanel({ copy, fallback }: { copy: GlobeCopy; fallback: ReactNode }) {
+export function GlobePanel({ copy }: { copy: GlobeCopy }) {
   const stage = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const controller = useRef<GlobeController | null>(null);
   const [ready, setReady] = useState(false);
-  const [routes, setRoutes] = useState(true);
+  const [marker, setMarker] = useState(true);
 
   useEffect(() => {
     const target = stage.current;
@@ -35,7 +36,6 @@ export function GlobePanel({ copy, fallback }: { copy: GlobeCopy; fallback: Reac
         }
 
         controller.current = globe;
-        globe.setDolly(Number(target?.dataset.dolly ?? 0));
         syncVisibility();
         setReady(true);
       } catch {
@@ -56,13 +56,10 @@ export function GlobePanel({ copy, fallback }: { copy: GlobeCopy; fallback: Reac
     }, { threshold: 0.01 });
     observer.observe(target);
     document.addEventListener('visibilitychange', onVisibility);
-    const onDolly = () => controller.current?.setDolly(Number(target.dataset.dolly ?? 0));
-    target.addEventListener('globe-dolly', onDolly);
     return () => {
       disposed = true;
       observer.disconnect();
       document.removeEventListener('visibilitychange', onVisibility);
-      target.removeEventListener('globe-dolly', onDolly);
       controller.current?.dispose();
       controller.current = null;
     };
@@ -70,22 +67,25 @@ export function GlobePanel({ copy, fallback }: { copy: GlobeCopy; fallback: Reac
 
   return (
     <div className="globe-panel" data-ready={ready}>
-      <div ref={stage} className="globe-stage" data-globe-stage role="group" aria-label={copy.label}>
-        <div className="globe-fallback">{fallback}</div>
+      <div ref={stage} className="globe-stage" role="group" aria-label={copy.label}>
+        <div className="globe-fallback">
+          <img src={publicPath('/media/globe/continental-preview.webp')} alt="" loading="lazy" decoding="async" />
+        </div>
         <canvas ref={canvas} className="globe-canvas" aria-hidden="true" />
       </div>
       <div className="globe-caption">
         <div>
           <div className="globe-location"><Icon name="globe" /> {copy.focus}</div>
           {ready ? (
-            <button type="button" className="route-toggle" aria-pressed={routes} aria-describedby="route-note" onClick={() => {
-              controller.current?.setRoutes(!routes);
-              setRoutes(!routes);
+            <button type="button" className="marker-toggle" aria-pressed={marker} aria-describedby="market-map-note" onClick={() => {
+              controller.current?.setMarker(!marker);
+              setMarker(!marker);
             }}>
-              <span className="route-swatch" aria-hidden="true" /> {copy.routes}
+              <span className="marker-dot" aria-hidden="true" /> {copy.marker}
             </button>
-          ) : <span className="route-static"><span className="route-swatch" aria-hidden="true" /> {copy.routes}</span>}
-          <p id="route-note">{copy.explanation}</p>
+          ) : null}
+          <p id="market-map-note">{copy.explanation}</p>
+          <SiteLink href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/">{copy.source}</SiteLink>
         </div>
         {ready && (
           <div>
@@ -97,7 +97,7 @@ export function GlobePanel({ copy, fallback }: { copy: GlobeCopy; fallback: Reac
               <button type="button" title={copy.reset} aria-label={copy.reset} onClick={() => controller.current?.reset()}><Icon name="reset" /></button>
             </div>
             <p className="globe-help">{copy.help}</p>
-            <SiteLink href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/">{copy.source}</SiteLink>
+
           </div>
         )}
       </div>

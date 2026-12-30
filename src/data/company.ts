@@ -20,8 +20,8 @@ export const company = {
   brand: 'Kayabaş Makina',
   division: ['Dış Ticaret', 'Foreign Trade'] satisfies Translation,
   description: [
-    'Kayabaş Makina Dış Ticaret, endüstriyel ürün seçimini, tedariki ve teslimatı dış ticaret çerçevesinde birlikte ele alır.',
-    'Kayabaş Makina Foreign Trade considers industrial product selection, sourcing and delivery together in the context of international trade.',
+    'Kayabaş Makina Dış Ticaret, uluslararası ürün ticareti, stratejik tedarik ve ticari iş ortaklıklarına odaklanır.',
+    'Kayabaş Makina Foreign Trade focuses on international product trade, strategic sourcing and business partnerships.',
   ] satisfies Translation,
   contact: {} as Readonly<CompanyContact>,
   social: [] as readonly SocialLink[],

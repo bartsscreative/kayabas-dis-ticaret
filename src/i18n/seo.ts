@@ -4,47 +4,47 @@ import type { PageId } from './routes';
 type SearchCopy = { title: Translation; description: Translation };
 export const pageSearchCopy = {
   home: {
-    title: ['Endüstriyel Dış Ticaret', 'International Trade for Industry'],
-    description: ['Endüstriyel ürün tedariki, ithalat, ihracat ve lojistik başlıklarını inceleyin. İhtiyacınızı dört adımda bir teklif taslağına dönüştürün.', 'Explore industrial sourcing, import and export planning, and logistics. Build a quote draft in four steps.'],
+    title: ['Uluslararası Ürün Ticareti', 'International Product Trade'],
+    description: ['Kayabaş Makina Dış Ticaret’in uluslararası ürün ticareti, stratejik tedarik ve ticari iş ortaklığı yaklaşımını keşfedin.', 'Explore Kayabaş Makina Foreign Trade’s approach to international product trade, strategic sourcing and business partnerships.'],
   },
   company: {
-    title: ['Kurumsal Kimlik ve Yaklaşım', 'About Us and Our Trade Approach'],
-    description: ['Kayabaş Makina Dış Ticaret’in vizyonunu ve ürün seçimi, tedarik ile teslimatı birlikte ele alan kurumsal yaklaşımını keşfedin.', 'Learn about Kayabaş Makina Foreign Trade and its approach to considering product selection, sourcing and delivery together.'],
+    title: ['Kurumsal Kimlik ve Ticaret Yaklaşımı', 'Company and Trade Approach'],
+    description: ['Ürün seçimi, hedef pazar değerlendirmesi ve uluslararası iş birliği üzerine kurumsal yaklaşımımızı inceleyin.', 'Learn about our approach to product selection, target-market assessment and international collaboration.'],
   },
   sectors: {
-    title: ['Dış Ticaret ve Endüstriyel Tedarik Alanları', 'Industrial Sourcing and Trade Topics'],
-    description: ['Endüstriyel ürün tedariki, ithalat, ihracat ve tedarik zinciri planlaması için dış ticaret başlıklarını inceleyin.', 'Find guidance on industrial procurement, import and export, and supply chain planning, with links to each topic.'],
+    title: ['Sektörler ve Ürün Tedariki', 'Industries and Product Sourcing'],
+    description: ['Ürün portföyü, uluslararası ticaret ve stratejik tedarik başlıklarına göz atın.', 'Explore the product portfolio, international trade and strategic sourcing.'],
   },
   products: {
-    title: ['Endüstriyel Ürün Portföyü', 'Industrial Product Portfolio'],
-    description: ['Endüstriyel ürün kataloğunu ve kategorileri inceleyin. Ürün adı, miktar ve teslimat ülkesiyle bir teklif taslağı hazırlayın.', 'Explore the industrial product catalogue and its categories. Prepare a quote draft with the product, quantity and destination you need.'],
+    title: ['Ürün Portföyü', 'Product Portfolio'],
+    description: ['Onaylı ürünler yayımlandığında portföyde yer alır. Ürün adı, miktar ve hedef ülkeyi belirterek bir ticari talep hazırlayın.', 'Approved products appear in the portfolio as they are published. Prepare a commercial inquiry with the product, quantity and destination.'],
   },
   trade: {
     title: ['İthalat ve İhracat Planlaması', 'Import and Export Planning'],
-    description: ['İthalat ve ihracat talepleri için ürün, miktar ve hedef pazarı tanımlayın. Belge, teslim koşulları ve sevkiyat adımlarını inceleyin.', 'See how to define an import or export request and plan its documentation, delivery terms and shipment.'],
+    description: ['İthalat ve ihracat talepleri için ürün, miktar, hedef pazar, ticari koşullar ve satın alma adımlarını değerlendirin.', 'Define an import or export inquiry around the product, quantity, target market, commercial terms and procurement.'],
   },
   network: {
-    title: ['Global Ticaret Ağı ve Etkileşimli Küre', 'Global Trade Map and Interactive Globe'],
-    description: ['Türkiye merkezli etkileşimli dünya küresini, uydu gece ışıklarını ve rota görselleştirmesi için kullanılan temsili örnekleri inceleyin.', 'Explore a globe centred on Türkiye, with satellite imagery at night and illustrative routes that explain how the map works.'],
+    title: ['Küresel Pazarlar ve Etkileşimli Küre', 'Global Markets and Interactive Globe'],
+    description: ['Türkiye merkezli mat dünya küresinde küresel pazarların coğrafyasını keşfedin.', 'Explore the geography of global markets on an interactive globe centred on Türkiye.'],
   },
   logistics: {
-    title: ['Tedarik Zinciri ve Lojistik Planlaması', 'Supply Chain and Logistics Planning'],
-    description: ['Deniz, hava ve kara taşımacılığı ile depolama seçeneklerini yük tipi, teslim noktası ve takvime göre değerlendirin.', 'Compare sea, air and road freight and warehousing considerations for your cargo, delivery point and schedule.'],
+    title: ['Stratejik Tedarik', 'Strategic Sourcing'],
+    description: ['Pazar ve ürün araştırması, üretici seçimi, müzakere, satın alma ve kalite kontrol için önerilen süreç modelini inceleyin.', 'Review a proposed sourcing process covering market research, manufacturer selection, negotiation, purchasing and quality control.'],
   },
   partnership: {
-    title: ['Endüstriyel İş Ortaklığı Başvurusu', 'International Business Partnership Enquiries'],
-    description: ['Tedarikçi, distribütör veya ticari iş ortaklığı için başvuru türünü seçin ve iş birliği kapsamınızı bir taslakta açıklayın.', 'Choose a supplier, distributor or commercial partnership enquiry and outline how you would like to collaborate.'],
+    title: ['Uluslararası İş Ortaklığı', 'International Business Partnerships'],
+    description: ['Tedarikçi, distribütör veya ticari iş ortaklığı seçeneğini belirleyin ve iş birliği önerinizi paylaşın.', 'Choose a supplier, distributor or commercial partnership inquiry and outline how you would like to collaborate.'],
   },
   media: {
     title: ['Medya Merkezi ve Kurumsal Yayınlar', 'Media Centre and Corporate Publications'],
-    description: ['Kayabaş Makina Dış Ticaret’in onaylı haber, duyuru, kurumsal doküman ve katalogları yayımlandığında medya merkezinde yer alır.', 'Find corporate news, announcements, documents and catalogues from Kayabaş Makina Foreign Trade as they are published.'],
+    description: ['Onaylı haberler, duyurular, kurumsal dokümanlar ve kataloglar yayımlandığında medya merkezinde yer alır.', 'Find approved corporate news, announcements, documents and catalogues as they are published.'],
   },
   contact: {
-    title: ['Kurumsal İletişim ve Mesaj Formu', 'Corporate Contact and Enquiry Form'],
-    description: ['Ürün, tedarik veya uluslararası ticaret konusundaki ihtiyacınızı kurumsal iletişim formunda açıklayın.', 'Use the corporate enquiry form to outline your product, sourcing or international trade requirements.'],
+    title: ['Kurumsal İletişim', 'Corporate Contact'],
+    description: ['Ürün, tedarik veya uluslararası ticaret ihtiyacınızı kurumsal iletişim formunda paylaşın.', 'Use the contact form to outline your product, sourcing or international trade requirements.'],
   },
   quote: {
-    title: ['B2B Teklif Talebi ve PDF Özeti', 'B2B Quote Request and PDF Summary'],
-    description: ['Firma bilgilerinizi, talep türünü ve teslimat detaylarını dört adımda girin. Teklif taslağınızın özetini PDF olarak indirin.', 'Enter company information, request type and delivery details in four steps, then download the quote summary as a PDF.'],
+    title: ['B2B Ticari Talep ve PDF Özeti', 'B2B Commercial Inquiry and PDF Summary'],
+    description: ['Firma bilgilerini ve ticari talebini dört adımda gir. Talep taslağını PDF olarak indir.', 'Enter your company details and commercial requirements in four steps, then download a PDF summary.'],
   },
 } satisfies Record<PageId, SearchCopy>;

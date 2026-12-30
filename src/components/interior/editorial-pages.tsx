@@ -1,6 +1,6 @@
+import type { SceneImage } from '@/components/home/scene-picture';
 import { Icon } from '@/components/icons';
 import { company } from '@/data/company';
-import { sceneImages } from '@/components/home/scene-picture';
 import { SiteLink } from '@/components/site-link';
 import { headings, local, type Translation } from '@/i18n/interior';
 import type { Locale } from '@/i18n/locales';
@@ -18,7 +18,7 @@ export function CompanyPage({ locale }: { locale: Locale }) {
   ] as const;
   return (
     <>
-      <InteriorHero locale={locale} name={nav.company} title={t(headings.company)} image={sceneImages.industry}
+      <InteriorHero locale={locale} name={nav.company} title={t(headings.company)} image="industrial"
         intro={t(company.description)}>
         <a className="outline-link" href="#marka">{t(['Markayı keşfedin', 'Explore the brand'])}<Icon name="down" /></a>
       </InteriorHero>
@@ -28,7 +28,7 @@ export function CompanyPage({ locale }: { locale: Locale }) {
           <h2>{t(['Endüstri ile ticaretin kesiştiği yer.', 'Where industry and trade meet.'])}</h2>
           <p>{t(['Kayabaş Makina Dış Ticaret adı, üretim dünyasının ihtiyaçlarına dış ticaret bakışıyla yaklaşma fikrini taşır. Ürün seçimi, tedarik ve teslimatın birlikte düşünülmesi bu yaklaşımın temelidir.', 'The Kayabaş Makina Foreign Trade name reflects an idea: approach industrial needs from an international trade perspective. Product selection, sourcing and delivery are considered together.'])}</p>
         </div>
-        <InnerPhoto locale={locale} image={sceneImages.port} />
+        <InnerPhoto locale={locale} image="commerce" />
       </section>
       <section className="shell company-principles inner-section" data-inner-reveal>
         <div><p className="inner-eyebrow">{t(['Vizyon', 'Vision'])}</p><h2>{t(['Sınır ötesi iş birliklerine alan açmak.', 'Make room for cross-border collaboration.'])}</h2></div>
@@ -39,17 +39,17 @@ export function CompanyPage({ locale }: { locale: Locale }) {
         <div className="inner-values">
           {values.map(({title,body}) => <article key={title[0]}><h3>{t(title)}</h3><p>{t(body)}</p></article>)}
         </div>
-        <div className="inner-actions"><InteriorLink locale={locale} page="partnership" gold>{nav.partnership}</InteriorLink></div>
+        <div className="inner-actions"><InteriorLink locale={locale} page="partnership" primary>{nav.partnership}</InteriorLink></div>
       </section>
     </>
   );
 }
 
 const sectorAreas = [
-  { id: 'products', image: sceneImages.industry, title: ['Endüstriyel ürün ve tedarik', 'Industrial products and sourcing'], body: ['Ürün ihtiyacını, teknik uygunluğu ve tedarik kapsamını değerlendirin.', 'Explore product requirements, technical suitability and sourcing scope.'] },
-  { id: 'trade', image: sceneImages.port, title: ['Uluslararası ticaret', 'International trade'], body: ['İthalat, ihracat ve teslim koşullarına ilişkin süreçleri inceleyin.', 'Explore import, export and delivery processes.'] },
-  { id: 'logistics', image: sceneImages.warehouse, title: ['Tedarik zinciri ve lojistik', 'Supply chain and logistics'], body: ['Taşıma ve depolama seçenekleriyle ilgili başlıkları keşfedin.', 'Explore transport and warehousing approaches.'] },
-] as const satisfies readonly { id: PageId; image: typeof sceneImages.industry; title: Translation; body: Translation }[];
+  { id: 'products', image: 'industrial', title: ['Endüstriyel ürün ve tedarik', 'Industrial products and sourcing'], body: ['Ürün ihtiyacını, teknik uygunluğu ve tedarik kapsamını değerlendirin.', 'Explore product requirements, technical suitability and sourcing scope.'] },
+  { id: 'trade', image: 'commerce', title: ['Uluslararası ticaret', 'International trade'], body: ['İthalat, ihracat ve teslim koşullarına ilişkin süreçleri inceleyin.', 'Explore import, export and delivery processes.'] },
+  { id: 'logistics', image: 'sourcing', title: ['Stratejik tedarik', 'Strategic sourcing'], body: ['Üretici değerlendirmesi, ürün araştırması ve satın alma süreçlerini inceleyin.', 'Explore manufacturer evaluation, product research and procurement.'] },
+] as const satisfies readonly { id: PageId; image: SceneImage; title: Translation; body: Translation }[];
 
 export function SectorsPage({ locale }: { locale: Locale }) {
   const t = (copy: Translation) => local(locale, copy);
@@ -58,7 +58,7 @@ export function SectorsPage({ locale }: { locale: Locale }) {
       <header className="inner-index-title">
         <p className="inner-eyebrow">{messages[locale].pages.sectors}</p>
         <h1>{t(headings.sectors)}</h1>
-        <p className="inner-intro">{t(['Dış ticaret başlıkları endüstriyel ürün tedariki, ithalat ve ihracat planlaması ile lojistiği kapsar. Talebin kapsamı ürün ve teslimat ihtiyacına göre netleşir.', 'The topics covered here are industrial sourcing, import and export planning, and logistics. The scope of an enquiry depends on the product and delivery requirements.'])}</p>
+        <p className="inner-intro">{t(['Ürün portföyü, uluslararası ticaret ve stratejik tedarik başlıklarını inceleyin. Talebin kapsamını ürün ve hedef pazar gereksinimleri belirler.', 'Explore the product portfolio, international trade and strategic sourcing. Product and target-market requirements define the scope of an inquiry.'])}</p>
       </header>
       <div className="sector-grid">
         {sectorAreas.map(({ id, image, title, body }) => (
@@ -77,8 +77,8 @@ export function SectorsPage({ locale }: { locale: Locale }) {
 const tradeSteps = [
   { title: ['Talebi tanımlama', 'Define the request'], detail: ['Ürün, miktar, hedef pazar ve zaman aralığı belirlenir.', 'Identify the product, quantity, destination and timeframe.'] },
   { title: ['Koşulları değerlendirme', 'Assess terms'], detail: ['Gerekli dokümanlar, teslim ve ödeme koşulları gözden geçirilir.', 'Review documentation, delivery and payment terms.'] },
-  { title: ['Sevkiyatı planlama', 'Plan shipment'], detail: ['Taşıma yöntemi, yükleme noktası ve beklenen teslim tarihi netleştirilir.', 'Agree the transport method, loading point and expected delivery date.'] },
-  { title: ['Teslim ve takip', 'Delivery and follow-up'], detail: ['Teslim kayıtları ve açık konular ilgili taraflarla paylaşılır.', 'Share delivery records and outstanding items with the parties involved.'] },
+  { title: ['Ürün ve üreticiyi değerlendirme', 'Assess products and manufacturers'], detail: ['Teknik özellikler, kapasite ve kalite ölçütleri karşılaştırılır.', 'Compare specifications, capacity and quality criteria.'] },
+  { title: ['Satın alma ve operasyon', 'Procurement and operations'], detail: ['Sipariş ve belgeler netleştirilir. Teslimat, ticari koşullara göre koordine edilir.', 'Confirm the order and documentation, then coordinate delivery against the agreed commercial terms.'] },
 ] as const;
 
 export function TradePage({ locale }: { locale: Locale }) {
@@ -86,9 +86,9 @@ export function TradePage({ locale }: { locale: Locale }) {
   const nav = messages[locale].pages;
   return (
     <>
-      <InteriorHero locale={locale} name={nav.trade} title={t(headings.trade)} image={sceneImages.port} composition="centre"
+      <InteriorHero locale={locale} name={nav.trade} title={t(headings.trade)} image="commerce" composition="centre"
         intro={t(['Teklif formunda İthalat veya İhracat seçin. Ürün, miktar ve teslimat ülkesini girerek talebinizi tanımlayın.', 'Choose Import or Export in the quote form. Enter the product, quantity and destination country to define your request.'])}>
-        <InteriorLink locale={locale} page="quote" gold>{nav.quote}</InteriorLink>
+        <InteriorLink locale={locale} page="quote" primary>{nav.quote}</InteriorLink>
       </InteriorHero>
       <section className="shell inner-section trade-columns" data-inner-reveal>
         <article><p className="inner-eyebrow">{t(['İthalat', 'Import'])}</p><h2>{t(['Tedarikten girişe.', 'From sourcing to arrival.'])}</h2><p>{t(['Tedarikçi seçimi, ürün uygunluğu, belge gereklilikleri ve teslim koşulları ithalat planının temel başlıklarıdır.', 'Supplier selection, product suitability, documentation and delivery terms are central to an import plan.'])}</p></article>
@@ -100,7 +100,7 @@ export function TradePage({ locale }: { locale: Locale }) {
           {tradeSteps.map(({title,detail}, i) => <li key={title[0]} data-inner-step><span aria-hidden="true">0{i+1}</span><div><h3>{t(title)}</h3><p>{t(detail)}</p></div></li>)}
         </ol>
         <div className="inner-actions">
-          <InteriorLink locale={locale} page="quote" gold>{nav.quote}</InteriorLink>
+          <InteriorLink locale={locale} page="quote" primary>{nav.quote}</InteriorLink>
           <InteriorLink locale={locale} page="partnership">{nav.partnership}</InteriorLink>
         </div>
       </section>

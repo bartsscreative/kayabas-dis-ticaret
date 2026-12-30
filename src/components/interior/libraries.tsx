@@ -50,7 +50,7 @@ export function ProductLibrary({ locale, products }: { locale: Locale; products:
           <div className="library-empty">
             <h2>{products.length ? t(['Eşleşen ürün bulunamadı.', 'No matching products.']) : t(['Katalog hazırlanıyor.', 'The catalogue is being prepared.'])}</h2>
             <p>{products.length ? t(['Başka bir kategori veya arama terimi deneyin.', 'Try a different category or search term.']) : t(['Onaylı ürünler ve teknik bilgiler yayımlandığında burada listelenecek. İhtiyacınızı teklif talebinde tarif edebilirsiniz.', 'Approved products and specifications will appear here when published. You can describe your requirements in a quote request.'])}</p>
-            <SiteLink className="outline-link outline-link--gold" href={pagePath(locale, 'quote')}>{t(['Teklif talebi', 'Request a quote'])} <Icon name="arrow" /></SiteLink>
+            <SiteLink className="outline-link outline-link--accent" href={pagePath(locale, 'quote')}>{t(['Teklif talebi', 'Request a quote'])} <Icon name="arrow" /></SiteLink>
           </div>
         ) : (
           <div className="catalog-products">

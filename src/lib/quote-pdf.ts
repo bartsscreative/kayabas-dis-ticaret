@@ -7,9 +7,9 @@ const pageWidth = 595.28;
 const pageHeight = 841.89;
 const margin = 49;
 const lineWidth = pageWidth - 2 * margin;
-const ink = rgb(0.024, 0.051, 0.11);
-const muted = rgb(0.16, 0.25, 0.36);
-const gold = rgb(0.96, 0.71, 0.106);
+const ink = rgb(41 / 255, 44 / 255, 48 / 255);
+const muted = rgb(81 / 255, 85 / 255, 90 / 255);
+const oxide = rgb(158 / 255, 56 / 255, 44 / 255);
 const segments = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
 
 async function fontBytes(file: string) {
@@ -91,7 +91,7 @@ export async function createQuotePdf(brand: string, title: string, status: strin
     canvas.height = height * 3;
     ctx.scale(3, 3);
     ctx.font = `${size}px Manrope, system-ui, sans-serif`;
-    ctx.fillStyle = '#060D1C';
+    ctx.fillStyle = '#292C30';
     ctx.fillText(text, 1, size + 2);
     const image = await pdf.embedPng(canvas.toDataURL('image/png'));
     page.drawImage(image, { x, y: y - (height - size - 2), width, height });
@@ -101,7 +101,7 @@ export async function createQuotePdf(brand: string, title: string, status: strin
     const page = pdf.addPage([pageWidth, pageHeight]);
     await draw(page, brand, margin, pageHeight - 54, 12, muted);
     await draw(page, title, margin, pageHeight - 92, 24);
-    page.drawLine({ start: { x: margin, y: pageHeight - 106 }, end: { x: pageWidth - margin, y: pageHeight - 106 }, color: gold, thickness: 1.6 });
+    page.drawLine({ start: { x: margin, y: pageHeight - 106 }, end: { x: pageWidth - margin, y: pageHeight - 106 }, color: oxide, thickness: 1.6 });
     await draw(page, status, margin, pageHeight - 127, 9, muted);
     return page;
   }

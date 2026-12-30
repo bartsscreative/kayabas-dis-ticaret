@@ -2,48 +2,49 @@ import type { Locale } from './locales';
 
 export type Chapter = { label: string; title: string; accent: string; body: string };
 export type GlobeCopy = {
-  label: string; focus: string; help: string; routes: string; explanation: string;
+  label: string; focus: string; help: string; marker: string; explanation: string;
   zoomIn: string; zoomOut: string; reset: string; rotateLeft: string; rotateRight: string; source: string;
 };
-type HomeCopy = Record<'hero' | 'network' | 'trade' | 'industry' | 'logistics' | 'partnership' | 'contact', Chapter> & {
-  modes: readonly [string, string, string, string]; explore: string; next: string; globe: GlobeCopy;
+
+type HomeCopy = Record<'hero' | 'trade' | 'industry' | 'network' | 'sourcing' | 'partnership' | 'operations' | 'contact', Chapter> & {
+  explore: string; next: string; globe: GlobeCopy;
 };
 
 export const homeCopy = {
   tr: {
-    hero: { label: 'Uluslararası Ticaret', title: 'Sınırların', accent: 'Ötesinde.', body: 'Endüstriyel tedarikten ithalat ve ihracata, uluslararası ticareti her adımıyla keşfedin.' },
-    network: { label: 'Global Ticaret Ağı', title: 'Ticarete küresel', accent: 'bir bakış.', body: 'Türkiye merkezli dünya görünümünde ticaretin coğrafyasını keşfedin.' },
-    trade: { label: 'İthalat ve İhracat', title: 'Pazarlar arasında', accent: 'yeni yollar.', body: 'Uluslararası ticarette ürün, tedarik ve sevkiyat süreçlerini inceleyin.' },
-    industry: { label: 'Endüstriyel Çözümler', title: 'Üretimin gücü,', accent: 'ticaretin ölçeği.', body: 'Endüstriyel ihtiyaçlar için ürün portföyünü ve tedarik başlıklarını inceleyin.' },
-    logistics: { label: 'Tedarik ve Lojistik', title: 'Tedarikten', accent: 'teslimata.', body: 'Deniz, hava ve kara taşımacılığı ile depolama seçeneklerini keşfedin.' },
-    partnership: { label: 'İş Ortaklığı', title: 'Ortak hedefler,', accent: 'yeni fırsatlar.', body: 'Tedarik, dağıtım veya dış ticaret alanında iş birliği olanaklarını görüşelim.' },
-    contact: { label: 'İletişim', title: 'Bir sonraki adımı', accent: 'konuşalım.', body: 'Ürün, tedarik ve dış ticaret ihtiyaçlarınız için iletişime geçin.' },
-    modes: ['Deniz taşımacılığı', 'Hava taşımacılığı', 'Kara taşımacılığı', 'Depolama'],
-    explore: 'Global ağı keşfet', next: 'Sonraki bölüm',
+    hero: { label: 'İthalat & ihracat', title: 'Pazarları birleştiriyoruz.', accent: 'Değer yaratıyoruz.', body: 'Ürünleri, tedarikçileri ve ticari iş ortaklarını uluslararası pazarlar etrafında buluşturuyoruz.' },
+    trade: { label: 'Uluslararası ticaret', title: 'Doğru ürün.', accent: 'Doğru pazar.', body: 'Ürün araştırmasından satın almaya uzanan bir ticari yaklaşım. Ürün gereksinimlerini hedef pazar, tedarik seçenekleri ve ticari koşullarla birlikte değerlendiriyoruz.' },
+    industry: { label: 'Sektörler ve ürün portföyü', title: 'Ürün portföyü.', accent: '', body: 'Aşağıdaki kategoriler portföy önizlemesi için önerilmiştir. Firma onayı bekleniyor.' },
+    network: { label: 'Küresel pazarlar', title: 'Ticaretin', accent: 'coğrafyası.', body: 'Türkiye merkezli etkileşimli kürede pazarların coğrafyasını keşfedin.' },
+    sourcing: { label: 'Stratejik tedarik', title: 'Araştırmadan', accent: 'satın almaya.', body: 'Önerilen süreç modelinin firma tarafından doğrulanması bekleniyor.' },
+    partnership: { label: 'İş ortaklığı', title: 'Ortak hedefler.', accent: 'Kalıcı değer.', body: 'Tedarikçiler, distribütörler ve uluslararası ticari iş ortaklarıyla birlikte çalışmanın yollarını görüşelim.' },
+    operations: { label: 'Ticari operasyonlar', title: 'Ticareti destekleyen koordinasyon.', accent: '', body: 'Belgelendirme, teslim koşulları, depolama ve taşıma seçenekleri ticari talebin gereksinimlerine göre değerlendirilir.' },
+    contact: { label: 'İletişim', title: 'Yeni pazarlar.', accent: 'Yeni fırsatlar.', body: 'Ürün, hedef pazar veya iş birliği önerinizi paylaşın.' },
+    explore: 'Ticaret yaklaşımımız', next: 'Uluslararası ticarete geç',
     globe: {
-      label: 'Dünya küresi', focus: 'Başlangıç görünümü · Türkiye',
-      help: 'Döndürmek için sürükleyin. Yakınlaştırmak için kontrolleri veya Shift + tekerleği kullanın.',
-      routes: 'Temsili rotalar', explanation: 'Altın yaylar temsili rota görselleştirmesidir.',
+      label: 'Etkileşimli dünya küresi', focus: 'Başlangıç görünümü · Türkiye',
+      help: 'Döndürmek için yatay sürükleyin veya okları kullanın.',
+      marker: 'Türkiye işareti', explanation: 'Küre coğrafi referans içindir. Ticari bağlantılar için doğrulanmış ülke verisi bekleniyor.',
       zoomIn: 'Yakınlaştır', zoomOut: 'Uzaklaştır', reset: 'Türkiye görünümüne dön',
-      rotateLeft: 'Sola döndür', rotateRight: 'Sağa döndür', source: 'Dünya dokuları · NASA Earth Observatory',
+      rotateLeft: 'Sola döndür', rotateRight: 'Sağa döndür', source: 'Dünya dokusu · NASA Earth Observatory',
     },
   },
   en: {
-    hero: { label: 'International Trade', title: 'Beyond', accent: 'Borders.', body: 'Explore international trade from industrial sourcing to the movement of goods across borders.' },
-    network: { label: 'Global Trade Network', title: 'A world', accent: 'in motion.', body: 'Explore the geography of trade from a view centred on Türkiye.' },
-    trade: { label: 'Import and Export', title: 'New routes', accent: 'between markets.', body: 'Explore how products, sourcing and shipping come together in international trade.' },
-    industry: { label: 'Industrial Solutions', title: 'Built for industry,', accent: 'ready for trade.', body: 'Explore the product portfolio and sourcing topics for industrial needs.' },
-    logistics: { label: 'Supply and Logistics', title: 'From sourcing', accent: 'to delivery.', body: 'Explore sea, air and road transport alongside warehousing.' },
-    partnership: { label: 'Partnership', title: 'Shared goals,', accent: 'new opportunities.', body: 'Let’s discuss opportunities to work together in sourcing, distribution or international trade.' },
-    contact: { label: 'Contact', title: 'Let’s talk about', accent: 'what’s next.', body: 'Get in touch about your product, sourcing and international trade needs.' },
-    modes: ['Sea freight', 'Air freight', 'Road freight', 'Warehousing'],
-    explore: 'Explore the global network', next: 'Next chapter',
+    hero: { label: 'Import & export', title: 'Connecting markets.', accent: 'Creating value.', body: 'We bring products, suppliers and business partners together across international markets.' },
+    trade: { label: 'International trade', title: 'The right product.', accent: 'The right market.', body: 'From product research to procurement, we consider product requirements alongside the target market, sourcing options and commercial terms.' },
+    industry: { label: 'Industries and products', title: 'Product portfolio.', accent: '', body: 'These proposed portfolio categories are awaiting company approval.' },
+    network: { label: 'Global markets', title: 'The geography', accent: 'of trade.', body: 'Explore the geography of global markets on an interactive globe centred on Türkiye.' },
+    sourcing: { label: 'Strategic sourcing', title: 'From research', accent: 'to procurement.', body: 'This proposed process is awaiting company validation.' },
+    partnership: { label: 'Business partnerships', title: 'Shared goals.', accent: 'Lasting value.', body: 'Let’s discuss opportunities for suppliers, distributors and international trade partners to work together.' },
+    operations: { label: 'Trade operations', title: 'Coordination that supports trade.', accent: '', body: 'Documentation, delivery terms, storage and transport options are assessed against the needs of each commercial inquiry.' },
+    contact: { label: 'Contact', title: 'New markets.', accent: 'New opportunities.', body: 'Tell us about your product, target market or partnership proposal.' },
+    explore: 'Our approach to trade', next: 'Go to international trade',
     globe: {
-      label: 'Globe', focus: 'Initial view · Türkiye',
-      help: 'Drag to rotate. Zoom with the controls or Shift + scroll.',
-      routes: 'Illustrative routes', explanation: 'Gold arcs illustrate sample routes.',
+      label: 'Interactive globe', focus: 'Initial view · Türkiye',
+      help: 'Drag horizontally or use the arrows to rotate.',
+      marker: 'Türkiye marker', explanation: 'The globe provides geographic context. Trade links are awaiting verified country data.',
       zoomIn: 'Zoom in', zoomOut: 'Zoom out', reset: 'Reset view to Türkiye',
-      rotateLeft: 'Rotate left', rotateRight: 'Rotate right', source: 'Earth textures · NASA Earth Observatory',
+      rotateLeft: 'Rotate left', rotateRight: 'Rotate right', source: 'Earth texture · NASA Earth Observatory',
     },
   },
 } satisfies Record<Locale, HomeCopy>;

@@ -7,8 +7,8 @@ import { pagePath, type PageId } from '@/i18n/routes';
 import { company, type CompanyService } from '@/data/company';
 import { local } from '@/i18n/interior';
 
-export function InteriorLink({ locale, page, children, gold = false }: { locale: Locale; page: PageId; children: ReactNode; gold?: boolean }) {
-  return <SiteLink className={gold ? 'outline-link outline-link--gold' : 'outline-link'} href={pagePath(locale, page)}>{children}<Icon name="arrow" /></SiteLink>;
+export function InteriorLink({ locale, page, children, primary = false }: { locale: Locale; page: PageId; children: ReactNode; primary?: boolean }) {
+  return <SiteLink className={primary ? 'outline-link outline-link--accent' : 'outline-link'} href={pagePath(locale, page)}>{children}<Icon name="arrow" /></SiteLink>;
 }
 
 export function InteriorHero({ locale, name, title, intro, image, children, composition = 'edge' }: {
@@ -16,14 +16,14 @@ export function InteriorHero({ locale, name, title, intro, image, children, comp
   composition?: 'edge' | 'centre' | 'split';
 }) {
   return (
-    <section className={'inner-hero inner-hero--' + composition} data-inner-scene>
-      {image && <div className="inner-hero-art"><div data-inner-camera><ScenePicture locale={locale} image={image} priority /></div></div>}
-      <div className="shell inner-hero-content">
+    <section className={'shell continental-grid inner-hero inner-hero--' + composition} data-inner-scene>
+      <div className="inner-hero-content">
         <p className="inner-eyebrow">{name}</p>
         <h1>{title}</h1>
         <p className="inner-intro">{intro}</p>
         {children && <div className="inner-actions">{children}</div>}
       </div>
+      {image && <div className="inner-hero-art"><div data-inner-camera><ScenePicture locale={locale} image={image} priority /></div></div>}
     </section>
   );
 }

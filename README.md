@@ -1,6 +1,6 @@
 # Kayabaş Makina Dış Ticaret
 
-Bağımsız kurumsal B2B web sitesi projesi. V2.0, Türkçe ve İngilizce siteyi tasarım onayı için GitHub Pages müşteri önizlemesi olarak paketler.
+Kayabaş Makina Dış Ticaret için bağımsız TR/EN kurumsal B2B web sitesi. Continental V2.1 uluslararası ürün ticareti, stratejik tedarik ve iş ortaklığına odaklanır.
 
 ## Yerel geliştirme
 
@@ -43,7 +43,7 @@ Sayfa kimlikleri ve iki dildeki adresler `src/i18n/routes.ts` dosyasında tanım
 
 ## SEO ve yayın ayarları
 
-`.env.example`, yerel yapılandırma için `.env.local` dosyasına kopyalanabilir. Doğrulanmış ana HTTPS adresini, alt yol içermeyen bir origin olarak `SITE_URL` ile derleme sırasında verin. Kök dizindeki Node derlemesi bu adresten her sayfanın kendi canonical URL’sini, karşılıklı `tr` ve `en` dil eşlerini, Türkçe sayfaya yönelen `x-default` bağlantısını ve Open Graph görsel URL’sini üretir. Yerel önizlemede `SITE_URL` boş bırakılır. Statik müşteri demosu, ortam değerleri verilse bile canonical ve dizine ekleme yapılandırmasını kullanmaz. [Google çok dilli sayfa rehberi](https://developers.google.com/search/docs/specialty/international/localized-versions)
+`.env.example`, yerel yapılandırma için `.env.local` dosyasına kopyalanabilir. Doğrulanmış ana HTTPS adresini, alt yol içermeyen bir origin olarak `SITE_URL` ile derleme sırasında verin. Kök dizindeki Node derlemesi bu adresten her sayfanın kendi canonical URL’sini, karşılıklı `tr` ve `en` dil eşlerini, Türkçe sayfaya yönelen `x-default` bağlantısını, onaylı fotoğraf varsa Open Graph görsel URL’sini üretir. Yerel önizlemede `SITE_URL` boş bırakılır. Statik müşteri demosu, ortam değerleri verilse bile canonical ve dizine ekleme yapılandırmasını kullanmaz. [Google çok dilli sayfa rehberi](https://developers.google.com/search/docs/specialty/international/localized-versions)
 
 `SITE_INDEXABLE=true` yayın ve dizine ekleme onayıyla birlikte kullanılır. `SITE_CRAWL_SEARCH` Googlebot, Bingbot, OAI-SearchBot ve diğer arama tarayıcılarının grubunu yönetir. `SITE_CRAWL_TRAINING` GPTBot ve kodda listelenen model eğitimi ile veri toplama amaçlı kullanıcı aracı grubunu bağımsız yönetir. Üretim varsayılanı aramaya izin verir, eğitim grubunu kapalı tutar. Özel tarayıcı grupları `src/config/site.ts` dosyasındadır. Arama erişimi etkinse, XML site haritası 22 adresi dil eşleriyle listeler. [OpenAI tarayıcıları](https://developers.openai.com/api/docs/bots)
 
@@ -104,11 +104,10 @@ Bağımsız depoda Pages kaynağını **GitHub Actions** olarak seçin. `.github
 
 Önizleme depo adı `kayabas-dis-ticaret` için yerel dağıtım paketi `SITE_BASE_PATH=/kayabas-dis-ticaret` ile üretilir. Statik çıktı sunucu API'si veya SMTP gerektirmez. Dil sayfaları dizin bazlı `index.html` dosyaları olarak servis edilir. Bağlantıyı bilen kişiler önizlemeyi açabilir. `noindex, nofollow` tarama ve dizine ekleme yönergeleridir. Erişim kısıtlaması gerektiğinde kimlik doğrulaması sunan bir barındırma ortamı gerekir.
 
-## Görsel ve etkileşim kaynakları
+## Continental görsel ve etkileşim kaynakları
 
-- Zephyr’deki serif ve sans serif vurgu karşıtlığı ana başlığa, Umbral’daki kamera yaklaşması ve tipografik duraklar fotoğraf sahnelerine, Selene’deki katmanlı parallax ve kaydırma kontrollü akış dünya ve lojistik sahnelerine uyarlandı. [Zephyr](https://www.scrolltide.co/templates/zephyr) · [Umbral](https://www.scrolltide.co/templates/umbral) · [Selene](https://www.scrolltide.co/templates/selene)
-- Dokuz sahne görseli `07_EXPORT/web-assets` altından alınan 1670–1672 × 941–942 piksel PNG kaynaklardan üretildi. `Hero Cargo Ship.png`, gemi görselinin kaynak adıdır. Tam boy WebP ve AVIF kopyaları ile gemi görselinin 930 piksel mobil seçenekleri hazırlandı. `01_LOGO` boş olduğu için ortak gezinmede firma adı metin olarak gösterilir. Sahne görselleri konsept görselleridir.
-- Dünya dokularında NASA Earth Observatory’nin Blue Marble Next Generation gündüz görüntüsü ve Black Marble 2016 gece görüntüsü kullanılır. Altın yaylar temsili rotalardır. [Blue Marble](https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/) · [Black Marble](https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/)
-- Küredeki bağımsız bulut katmanı NASA Goddard Space Flight Center, Reto Stöckli ve Robert Simmon’un Blue Marble bulut dokusunu kullanır. [NASA Blue Marble](https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/)
-- Dünya küresinin WebGL modülü sahneye yaklaşınca yüklenir. WebGL2 kullanılamazsa kaynak dünya görseli gösterilir. Lojistik sahneleri geniş ekranda sabitlenir ve kaydırmayla yatay ilerler. Küçük ekranda ve azaltılmış hareket tercihinde sayfa doğal dikey akışı kullanır.
-- Azaltılmış hareket tercihinde fareye bağlı hareket ve kaydırmalı sahne örtüşmesi devre dışıdır. Orijinal logo sağlanana kadar ortak gezinmede firma adı ve tarayıcı sekmesinde geçici bir K simgesi kullanılır.
+- Manrope, Inter ve IBM Plex Mono yerel WOFF2 dosyalarından yüklenir. SIL Open Font License belgeleri fontlarla birlikte saklanır.
+- Onay bekleyen fotoğraflar için merkezi eşleştirme ve kaynak bilgileri [görsel envanterinde](docs/continental-media.md) bulunur.
+- Türkiye merkezli kürenin Three.js modülü sahne görünür olduğunda yüklenir. WebGL2 kullanılamadığında aynı coğrafi dokudan oluşturulan statik küre gösterilir.
+- Ana sayfada GSAP ScrollTrigger görsel genişlemesini ve sahne hareketini, Lenis masaüstü kaydırmasını yönetir. Azaltılmış hareket tercihinde bu animasyonlar devre dışıdır. Yatay ürün portföyü dokunmatik kaydırmayı, klavye oklarını ve kategori seçimlerini destekler.
+- Sürüm kontrolleri ve kayıtlar [V2.1 teslim raporunda](docs/continental-v2.1-release.md) yer alır.

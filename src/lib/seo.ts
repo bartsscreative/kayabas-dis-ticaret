@@ -5,13 +5,13 @@ import { local } from '@/i18n/interior';
 import { defaultLocale, locales, type Locale } from '@/i18n/locales';
 import { pagePath, type PageId } from '@/i18n/routes';
 import { pageSearchCopy } from '@/i18n/seo';
-import { sceneImages } from '@/components/home/scene-picture';
+import { continentalMedia, type ContinentalImageId } from '@/data/continental-media';
 
 const socialImages = {
-  home: 'hero', company: 'industry', sectors: 'industry', products: 'industry', trade: 'port',
-  network: 'earth', logistics: 'hero', partnership: 'partnership', media: 'port', contact: 'contact',
+  home: 'hero', company: 'hero', sectors: 'industrial', products: 'industrial', trade: 'commerce',
+  network: 'commerce', logistics: 'sourcing', partnership: 'partnership', media: 'commerce', contact: 'contact',
   quote: 'contact',
-} as const satisfies Record<PageId, keyof typeof sceneImages>;
+} as const satisfies Record<PageId, ContinentalImageId>;
 
 export function languageAlternates(page: PageId, origin: URL): Record<string, string> {
   const href = (locale: Locale) => new URL(pagePath(locale, page), origin).href;
@@ -27,10 +27,10 @@ export function pageMetadata(locale: Locale, page: PageId): Metadata {
   const title = local(locale, content.title) + ' | ' + siteName;
   const description = local(locale, content.description);
   const canonical = siteUrl && new URL(pagePath(locale, page), siteUrl).href;
-  const image = sceneImages[socialImages[page]];
-  const socialImage = siteUrl && {
-    url: new URL('/media/scenes/' + image.file + '.webp', siteUrl),
-    alt: local(locale, image.alt),
+  const image = continentalMedia[socialImages[page]];
+  const socialImage = siteUrl && image.approvedFile && {
+    url: new URL('/media/continental/' + image.approvedFile, siteUrl),
+    alt: image.alt[locale],
   };
   return {
     title,

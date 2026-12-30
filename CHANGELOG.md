@@ -1,5 +1,13 @@
 # Sürüm geçmişi
 
+## 2.1.0 — Continental Global Commerce
+
+- Sekiz TR/EN ana sayfa sahnesi ve mevcut 22 adres için Continental kimliği.
+- Onay bekleyen ürün kategorileriyle yatay portföy ve önerilen stratejik tedarik süreci.
+- Türkiye merkezli mat Three.js küresi, coğrafi işaret, WebGL alternatifi ve azaltılmış hareket desteği.
+- Orijinal kurumsal amblem, yerel fontlar ve onaylı fotoğraf eklemeye hazır görsel eşleştirmesi.
+- Ticari talep PDF tasarımı, önizleme test modu ve noindex ayarları.
+
 ## 1.5.0 — Functional Experience
 
 - Dört adımlı TR/EN teklif formu, katalogdan ürün seçimi, doğrulama ve indirilebilir PDF özeti.

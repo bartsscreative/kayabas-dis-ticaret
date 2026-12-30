@@ -1,4 +1,3 @@
-import { sceneImages } from '@/components/home/scene-picture';
 import { SiteLink } from '@/components/site-link';
 import { headings, local, type Translation } from '@/i18n/interior';
 import type { Locale } from '@/i18n/locales';
@@ -12,9 +11,9 @@ export function PartnershipPage({ locale }: { locale: Locale }) {
   const nav = messages[locale].pages;
   return (
     <>
-      <InteriorHero locale={locale} name={nav.partnership} title={t(headings.partnership)} composition="centre" image={sceneImages.partnership}
+      <InteriorHero locale={locale} name={nav.partnership} title={t(headings.partnership)} composition="centre" image="partnership"
         intro={t(['Tedarikçi, distribütör veya ticari iş ortağı başvurusunu seçin. Firma bilgilerinizi ve iş birliği önerinizi formda paylaşın.', 'Choose a supplier, distributor or commercial partnership application. Enter your company details and describe how you would like to work together.'])}>
-        <a href="#basvuru" className="outline-link outline-link--gold">{t(['Başvuru taslağı', 'Application draft'])}</a>
+        <a href="#basvuru" className="outline-link outline-link--accent">{t(['Başvuru taslağı', 'Application draft'])}</a>
       </InteriorHero>
       <section className="shell inner-section partnership-paths" data-inner-reveal>
         <article><p className="inner-eyebrow">{t(['Tedarikçi iş birliği', 'Supplier collaboration'])}</p><h2>{t(['Ürün ve tedarik kapsamı.', 'Products and sourcing scope.'])}</h2><p>{t(['Ürün grubunuzu, kapasiteyi ve teslim seçeneklerinizi paylaşabileceğiniz bir görüşme başlatın.', 'Start a conversation about your product group, capacity and delivery options.'])}</p></article>
@@ -38,9 +37,9 @@ export function ContactPage({ locale }: { locale: Locale }) {
   const contactInfo = Boolean(location.address || location.phone || location.email);
   return (
     <>
-      <InteriorHero locale={locale} name={nav.contact} title={t(headings.contact)} image={sceneImages.contact}
+      <InteriorHero locale={locale} name={nav.contact} title={t(headings.contact)} image="contact"
         intro={t(['Ürün, tedarik ve dış ticaret ihtiyaçlarınızı paylaşın.', 'Tell us about your product, sourcing or international trade needs.'])}>
-        <a href="#mesaj" className="outline-link outline-link--gold">{t(['Mesaj taslağı', 'Message draft'])}</a>
+        <a href="#mesaj" className="outline-link outline-link--accent">{t(['Mesaj taslağı', 'Message draft'])}</a>
         <InteriorLink locale={locale} page="quote">{nav.quote}</InteriorLink>
       </InteriorHero>
       <section className="shell inner-section enquiry-layout contact-workbench" id="mesaj">

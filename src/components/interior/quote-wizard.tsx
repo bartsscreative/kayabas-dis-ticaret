@@ -226,7 +226,7 @@ export function QuoteWizard({ locale, products }: { locale: Locale; products: re
           </>}
           <div className="inner-actions quote-actions">
             {step > 0 && <button type="button" className="outline-link" disabled={pending} onClick={() => move(step-1)}><Icon name="left" />{t(['Geri', 'Back'])}</button>}
-            <button type="submit" className="outline-link outline-link--gold" disabled={!loaded || pending || (step === 3 && result?.status === 'sent')}>
+            <button type="submit" className="outline-link outline-link--accent" disabled={!loaded || pending || (step === 3 && result?.status === 'sent')}>
               {t(step === 3 ? pending ? ['İşleniyor…', 'Processing…'] : ['Talebi gönder', 'Submit request'] : step === 2 ? ['Özeti görün', 'Review summary'] : ['Devam', 'Continue'])}<Icon name="arrow" />
             </button>
           </div>

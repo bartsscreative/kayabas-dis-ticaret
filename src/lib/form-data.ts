@@ -4,7 +4,7 @@ export const requestTypes = {
   import: ['İthalat', 'Import'],
   export: ['İhracat', 'Export'],
   sourcing: ['Ürün tedariki', 'Product sourcing'],
-  logistics: ['Lojistik', 'Logistics'],
+  logistics: ['Ticari operasyonlar', 'Trade operations'],
   partnership: ['İş ortaklığı', 'Partnership'],
 } as const satisfies Record<string, Translation>;
 
