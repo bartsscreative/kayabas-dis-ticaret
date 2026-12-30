@@ -1,5 +1,12 @@
 # Sürüm geçmişi
 
+## 2.2.0 — Continental Professional Photography
+
+- 13 temsili stok fotoğraf için masaüstü ve mobil odaklı AVIF ve WebP kopyaları.
+- Fotoğraf kaynakları, lisans bağlantıları ve doğrulanmış orijinal dosya özetleri.
+- Continental grid üzerinde ürün, tedarik ve uluslararası ticaret fotoğrafları.
+
+
 ## 2.1.0 — Continental Global Commerce
 
 - Sekiz TR/EN ana sayfa sahnesi ve mevcut 22 adres için Continental kimliği.

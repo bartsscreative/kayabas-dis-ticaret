@@ -5,7 +5,7 @@ import { local } from '@/i18n/interior';
 import { defaultLocale, locales, type Locale } from '@/i18n/locales';
 import { pagePath, type PageId } from '@/i18n/routes';
 import { pageSearchCopy } from '@/i18n/seo';
-import { continentalMedia, type ContinentalImageId } from '@/data/continental-media';
+import { continentalMedia, continentalPhotoPath, type ContinentalImageId } from '@/data/continental-media';
 
 const socialImages = {
   home: 'hero', company: 'hero', sectors: 'industrial', products: 'industrial', trade: 'commerce',
@@ -27,10 +27,12 @@ export function pageMetadata(locale: Locale, page: PageId): Metadata {
   const title = local(locale, content.title) + ' | ' + siteName;
   const description = local(locale, content.description);
   const canonical = siteUrl && new URL(pagePath(locale, page), siteUrl).href;
-  const image = continentalMedia[socialImages[page]];
-  const socialImage = siteUrl && image.approvedFile && {
-    url: new URL('/media/continental/' + image.approvedFile, siteUrl),
-    alt: image.alt[locale],
+  const image = socialImages[page];
+  const socialImage = siteUrl && {
+    url: new URL(image === 'hero'
+      ? continentalPhotoPath(image, 'wide', 1200, 'webp')
+      : continentalPhotoPath(image, 'desktop', 1280, 'webp'), siteUrl),
+    alt: continentalMedia[image].alt[locale],
   };
   return {
     title,

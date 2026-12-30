@@ -114,11 +114,6 @@
 .portfolio-track > li { min-width: 0; scroll-snap-align: start; }
 .portfolio-track h3 { font: 600 clamp(21px, 2vw, 34px)/1.25 var(--display); margin: var(--space-13) 0; }
 .portfolio-image { position: relative; aspect-ratio: 2 / 1; overflow: hidden; }
-.portfolio-image[data-product-index='1'] .placeholder-forms { transform: scaleX(-1); }
-.portfolio-image[data-product-index='2'] .placeholder-forms { transform: rotate(6deg) scale(1.15); }
-.portfolio-image[data-product-index='3'] .placeholder-forms { transform: rotate(-8deg) scale(1.2); }
-.portfolio-image[data-product-index='4'] .placeholder-forms { transform: rotate(180deg); }
-.portfolio-image[data-product-index='5'] .placeholder-forms { transform: rotate(180deg) scaleX(-1); }
 .portfolio-categories { display: flex; flex-wrap: wrap; gap: var(--space-8); margin-top: var(--space-13); }
 .portfolio-categories button { padding: 8px 13px; min-height: 44px; border: 1px solid var(--line); font-size: 13px; }
 .portfolio-categories button:hover { border-color: var(--graphite); }

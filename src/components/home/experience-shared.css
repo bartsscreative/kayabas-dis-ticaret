@@ -1,32 +1,15 @@
 .scene-picture, .scene-picture img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.scene-picture { overflow: hidden; }
+.scene-picture { isolation: isolate; overflow: hidden; background: var(--limestone); }
 .scene-picture img { display: block; object-fit: cover; }
-
-.media-placeholder { background: var(--limestone); container-type: size; }
-.placeholder-forms { position: absolute; inset: 0; }
-.placeholder-forms i { position: absolute; display: block; inset: 0; }
-.placeholder-forms i:nth-child(1) { background: var(--titanium); clip-path: polygon(0 100%, 47% 16%, 47% 100%); }
-.placeholder-forms i:nth-child(2) { background: var(--graphite); clip-path: polygon(100% 0, 47% 16%, 47% 100%, 100% 100%); }
-.placeholder-forms i:nth-child(3) { background: var(--ivory); clip-path: polygon(47% 16%, 75% 8%, 75% 100%, 57% 100%, 57% 45%, 47% 50%); }
-.media-placeholder::after {
-  content: '';
+.scene-picture-note {
   position: absolute;
-  inset: 21px;
-  border: 1px solid #f4f1eb75;
-  pointer-events: none;
+  inset-inline-start: var(--space-13);
+  inset-block-end: var(--space-13);
+  padding: 4px 8px;
+  background: var(--ivory);
+  color: var(--graphite);
+  font: 400 12px/1.4 var(--mono);
 }
-.media-placeholder--commerce { background: var(--titanium); }
-.media-placeholder--commerce i:nth-child(1) { background: var(--ivory); clip-path: polygon(0 5%, 64% 34%, 64% 62%, 0 36%); }
-.media-placeholder--commerce i:nth-child(2) { clip-path: polygon(0 50%, 100% 81%, 100% 100%, 0 100%); }
-.media-placeholder--commerce i:nth-child(3) { background: var(--limestone); clip-path: polygon(100% 0, 64% 34%, 64% 61%, 100% 33%); }
-.media-placeholder--product { background: var(--graphite); }
-.media-placeholder--product i:nth-child(1) { clip-path: polygon(0 88%, 70% 12%, 100% 22%, 21% 100%, 0 100%); }
-.media-placeholder--product i:nth-child(2) { background: var(--limestone); clip-path: polygon(0 75%, 67% 0, 82% 0, 0 91%); }
-.media-placeholder--product i:nth-child(3) { clip-path: polygon(100% 38%, 100% 56%, 56% 100%, 41% 100%); }
-.media-placeholder--sourcing { background: var(--ivory); }
-.media-placeholder--sourcing i:nth-child(1) { clip-path: polygon(0 0, 68% 0, 47% 57%, 0 71%); }
-.media-placeholder--sourcing i:nth-child(2) { clip-path: polygon(71% 0, 100% 0, 100% 100%, 37% 100%); }
-.media-placeholder--sourcing i:nth-child(3) { background: var(--limestone); clip-path: polygon(0 73%, 46% 59%, 35% 100%, 0 100%); }
 
 .globe-panel { min-width: 0; }
 .globe-stage {

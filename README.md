@@ -1,6 +1,6 @@
 # Kayabaş Makina Dış Ticaret
 
-Kayabaş Makina Dış Ticaret için bağımsız TR/EN kurumsal B2B web sitesi. Continental V2.1 uluslararası ürün ticareti, stratejik tedarik ve iş ortaklığına odaklanır.
+Kayabaş Makina Dış Ticaret için bağımsız TR/EN kurumsal B2B web sitesi. Continental V2.2 uluslararası ürün ticareti, stratejik tedarik ve iş ortaklığı odağını temsili profesyonel stok fotoğraflarla destekler.
 
 ## Yerel geliştirme
 
@@ -107,7 +107,7 @@ Bağımsız depoda Pages kaynağını **GitHub Actions** olarak seçin. `.github
 ## Continental görsel ve etkileşim kaynakları
 
 - Manrope, Inter ve IBM Plex Mono yerel WOFF2 dosyalarından yüklenir. SIL Open Font License belgeleri fontlarla birlikte saklanır.
-- Onay bekleyen fotoğraflar için merkezi eşleştirme ve kaynak bilgileri [görsel envanterinde](docs/continental-media.md) bulunur.
+- Stok fotoğrafların kaynakları, lisansları ve web kopyalarını üretme adımları [görsel envanterinde](docs/continental-media.md) bulunur.
 - Türkiye merkezli kürenin Three.js modülü sahne görünür olduğunda yüklenir. WebGL2 kullanılamadığında aynı coğrafi dokudan oluşturulan statik küre gösterilir.
 - Ana sayfada GSAP ScrollTrigger görsel genişlemesini ve sahne hareketini, Lenis masaüstü kaydırmasını yönetir. Azaltılmış hareket tercihinde bu animasyonlar devre dışıdır. Yatay ürün portföyü dokunmatik kaydırmayı, klavye oklarını ve kategori seçimlerini destekler.
-- Sürüm kontrolleri ve kayıtlar [V2.1 teslim raporunda](docs/continental-v2.1-release.md) yer alır.
+- Sürüm kontrolleri ve kayıtlar [V2.2 teslim raporunda](docs/continental-v2.2-release.md) yer alır.

@@ -46,7 +46,7 @@ export function HomePage({ locale }: { locale: Locale }) {
             </div>
           </div>
           <div className="hero-art" data-hero-art>
-            <ScenePicture locale={locale} image="hero" priority />
+            <ScenePicture locale={locale} image="hero" priority sizes="(max-width: 105rem) 35vw, 640px" />
           </div>
           <div className="hero-horizon">
             <a className="next-scene" href="#trade" aria-label={copy.next}><Icon name="down" /></a>
@@ -107,7 +107,7 @@ export function HomePage({ locale }: { locale: Locale }) {
       <section className="operations-scene" id="logistics" aria-labelledby="operations-heading">
         <div className="shell continental-grid">
           <div className="operations-copy"><ChapterHeading chapter={copy.operations} id="operations-heading" /></div>
-          <div className="operations-art" data-reveal><ScenePicture locale={locale} image="operations" /></div>
+          <div className="operations-art" data-reveal><ScenePicture locale={locale} image="operations" sizes="(max-width: 105rem) 28vw, 480px" /></div>
         </div>
       </section>
 
@@ -117,7 +117,7 @@ export function HomePage({ locale }: { locale: Locale }) {
             <ChapterHeading chapter={copy.contact} id="contact-heading" />
             <div className="scene-actions" data-reveal>{pageLink('quote', true)}{pageLink('contact')}</div>
           </div>
-          <div className="contact-art" data-reveal><ScenePicture locale={locale} image="contact" /></div>
+          <div className="contact-art" data-reveal><ScenePicture locale={locale} image="contact" sizes="(max-width: 105rem) 35vw, 640px" /></div>
         </div>
       </section>
       <HomeMotion />

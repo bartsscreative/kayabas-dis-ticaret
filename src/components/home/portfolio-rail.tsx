@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { continentalMedia, previewCategories } from '@/data/continental-media';
+import { portfolioLabels, previewCategories } from '@/data/continental-media';
 import type { Locale } from '@/i18n/locales';
 import { Icon } from '../icons';
 import { ScenePicture } from './scene-picture';
@@ -53,17 +53,17 @@ export function PortfolioRail({ locale }: { locale: Locale }) {
           event.preventDefault();
           goTo(active + (event.key === 'ArrowRight' ? 1 : -1));
         }}>
-        {previewCategories.map((image, index) => (
+        {previewCategories.map((image) => (
           <li key={image}>
-            <div className="portfolio-image" data-product-index={index}><ScenePicture locale={locale} image={image} /></div>
-            <h3>{continentalMedia[image].alt[locale]}</h3>
+            <div className="portfolio-image"><ScenePicture locale={locale} image={image} sizes="(max-width: 105rem) 56vw, 1040px" mobileSize="77vw" /></div>
+            <h3>{portfolioLabels[image][locale]}</h3>
           </li>
         ))}
       </ol>
       <div className="portfolio-categories">
         {previewCategories.map((image, index) => (
           <button type="button" key={image} aria-current={index === active ? 'true' : undefined}
-            aria-controls="portfolio-track" onClick={() => goTo(index)}>{continentalMedia[image].alt[locale]}</button>
+            aria-controls="portfolio-track" onClick={() => goTo(index)}>{portfolioLabels[image][locale]}</button>
         ))}
       </div>
     </div>

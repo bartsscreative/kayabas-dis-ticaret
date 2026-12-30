@@ -23,7 +23,7 @@ export function InteriorHero({ locale, name, title, intro, image, children, comp
         <p className="inner-intro">{intro}</p>
         {children && <div className="inner-actions">{children}</div>}
       </div>
-      {image && <div className="inner-hero-art"><div data-inner-camera><ScenePicture locale={locale} image={image} priority /></div></div>}
+      {image && <div className="inner-hero-art"><div data-inner-camera><ScenePicture locale={locale} image={image} priority sizes="(max-width: 105rem) 39vw, 720px" /></div></div>}
     </section>
   );
 }
