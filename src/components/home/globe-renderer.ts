@@ -53,15 +53,19 @@ const earthFragment = `
     vec3 land = mix(vec3(0.30, 0.32, 0.34), vec3(0.58, 0.59, 0.59), smoothstep(0.04, 0.65, lightness));
     vec3 surface = mix(land, vec3(0.91, 0.89, 0.84), water);
     vec3 view = normalize(cameraPosition - worldPosition);
-    float facing = max(dot(normalize(worldNormal), view), 0.0);
-    gl_FragColor = vec4(surface * mix(0.73, 1.0, facing), 1.0);
+    vec3 normal = normalize(worldNormal);
+    float facing = max(dot(normal, view), 0.0);
+    float daylight = max(dot(normal, normalize(vec3(0.30, 0.86, 0.41))), 0.0);
+    float rim = pow(1.0 - facing, 4.0);
+    vec3 litSurface = surface * (0.62 + 0.24 * facing + 0.17 * daylight);
+    gl_FragColor = vec4(mix(litSurface, vec3(0.83, 0.79, 0.73), rim * 0.20), 1.0);
     #include <colorspace_fragment>
   }
 `;
 
 function makeGrid() {
   const grid = new Group();
-  const material = new LineBasicMaterial({ color: 0x292c30, transparent: true, opacity: 0.22 });
+  const material = new LineBasicMaterial({ color: 0x292c30, transparent: true, opacity: 0.29 });
   const geometries: BufferGeometry[] = [];
   const add = (points: Vector3[]) => {
     const geometry = new BufferGeometry().setFromPoints(points);

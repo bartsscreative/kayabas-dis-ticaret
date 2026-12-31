@@ -19,7 +19,7 @@ export const continentalMedia = {
 } satisfies Record<string, Photo>;
 
 export type ContinentalImageId = keyof typeof continentalMedia;
-type Crop = 'desktop' | 'mobile' | 'wide';
+type Crop = 'desktop' | 'mobile' | 'portrait' | 'wide';
 type Format = 'avif' | 'webp';
 
 export const continentalWidths = { desktop: [640, 1280], mobile: [480, 832] } as const;

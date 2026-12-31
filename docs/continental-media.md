@@ -30,7 +30,7 @@ JPEG ve lisans belgeleri proje arşivindeki `09_CONTINENTAL_V2` klasöründedir.
 python scripts/prepare-continental-media.py ../KAYABAS_DIS_TICARET/09_CONTINENTAL_V2
 ```
 
-Betik kaynak özetlerini doğrular. Elle belirlenen odak noktalarından masaüstü için 640 ve 1280 px, mobil için 480 ve 832 px genişlikte AVIF ve WebP üretir. Öne çıkan fotoğraf için ayrıca 1200 × 675 px geniş kadraj hazırlanır. Web kopyaları `public/media/continental/` altına yazılır. JPEG’ler fotoğraf arşivinde saklanır.
+Betik kaynak özetlerini doğrular. Elle belirlenen odak noktalarından masaüstü için 640 ve 1280 px, mobil için 480 ve 832 px genişlikte AVIF ve WebP üretir. Açılış fotoğrafı için ayrıca 1200 × 675 px, V2.3 tam ekran ticaret ve iş ortaklığı sahneleri için 1920 × 1080 px geniş kadraj ve 5:8 dikey mobil kadraj hazırlanır. Web kopyaları `public/media/continental/` altına yazılır. JPEG’ler fotoğraf arşivinde saklanır.
 
 ## Kullanılan kaynaklar
 

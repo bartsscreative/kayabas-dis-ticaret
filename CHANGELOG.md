@@ -1,5 +1,12 @@
 # Sürüm geçmişi
 
+## 2.3.0 — Premium Immersive Art Direction
+
+- Sağ kenara açılan giriş, tam ekran ticaret ve iş ortaklığı fotoğrafları, geniş ürün şeridi.
+- Mevcut ScrollTrigger ile çift yönlü fotoğraf maskesi ve parallax, büyütülen 3D küre ve yönlü ışık.
+- Continental paletinde ve Fibonacci gridinde ayrı masaüstü ve mobil sahne düzenleri.
+
+
 ## 2.2.0 — Continental Professional Photography
 
 - 13 temsili stok fotoğraf için masaüstü ve mobil odaklı AVIF ve WebP kopyaları.

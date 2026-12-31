@@ -87,6 +87,10 @@ def main():
                     save(render(image, width, ratio, focus), output, f'{stem}-{device}-{width}')
             if filename == '01_Hero_Architecture.jpg':
                 save(render(image, 1200, (16, 9), (0.49, 0.44)), output, stem + '-wide-1200')
+            if filename in ('02_Global_Commerce.jpg', '11_Business_Partnership.jpg'):
+                save(render(image, 1920, (16, 9), desktop_focus), output, stem + '-wide-1920')
+                for width in (480, 832):
+                    save(render(image, width, (5, 8), mobile_focus), output, f'{stem}-portrait-{width}')
         print(filename, flush=True)
 
 

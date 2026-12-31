@@ -55,7 +55,7 @@ export function PortfolioRail({ locale }: { locale: Locale }) {
         }}>
         {previewCategories.map((image) => (
           <li key={image}>
-            <div className="portfolio-image"><ScenePicture locale={locale} image={image} sizes="(max-width: 105rem) 56vw, 1040px" mobileSize="77vw" /></div>
+            <div className="portfolio-image"><ScenePicture locale={locale} image={image} sizes="(max-width: 105rem) 66vw, 1200px" mobileSize="83vw" /></div>
             <h3>{portfolioLabels[image][locale]}</h3>
           </li>
         ))}
